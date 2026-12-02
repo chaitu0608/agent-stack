@@ -1,6 +1,5 @@
 node_modules
 .vercel
-public/*.html
-public/data.json
+public/
 .DS_Store
 status.json

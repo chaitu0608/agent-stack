@@ -4,7 +4,7 @@ tags: [home]
 
 # Agent Stack
 
-Twenty open-source projects that give an agent swarm memory, eyes, hands and guards — mirrored, documented and wired together by **Chaitanya Dhamdhere**.
+A field guide to building agent swarms: how they work, the six layers every swarm needs, and twenty open-source tools that fill them — explained and wired together by **Chaitanya Dhamdhere**.
 
 <div data-widget="overview"></div>
 
@@ -19,7 +19,7 @@ Twenty open-source projects that give an agent swarm memory, eyes, hands and gua
 
 ## Also
 
-- [[Live activity]] — Actions runs on every mirror, upstream commits and releases.
+- [[Live activity]] — what each project shipped recently: commits, releases, roadmaps.
 - [[Graph]] — every note and link.
 - [[My projects]] — what I built.
 - [[Safety rules]] — the guardrails every agent follows.

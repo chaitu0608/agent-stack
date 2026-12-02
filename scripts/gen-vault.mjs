@@ -17,7 +17,6 @@ for (const t of tools) {
 tags: [tool, ${t.layer}${t.starter || starterPack.includes(t.slug) ? ', starter' : ''}]
 layer: ${layer.name}
 upstream: ${t.upstream}
-mirror: ${OWNER}/${t.repo}
 license: ${t.license}
 ---
 
@@ -25,7 +24,7 @@ license: ${t.license}
 
 ${t.tagline}
 
-Layer: [[${layer.name}]] · Mirror: [${OWNER}/${t.repo}](https://github.com/${OWNER}/${t.repo}) · Upstream: [${t.upstream}](https://github.com/${t.upstream}) by ${t.org} · ${t.license}
+Layer: [[${layer.name}]] · Official repo: [${t.upstream}](https://github.com/${t.upstream}) by ${t.org} · ${t.license}
 
 ## What it is
 
@@ -54,7 +53,7 @@ ${t.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 ## Works with
 
 ${t.pairs.map((p) => `- [[${byslug[p].name}]] — ${byslug[p].tagline}`).join('\n')}
-${t.note ? `\n> [!note] About this mirror\n> ${t.note}\n` : ''}
+
 ## Live
 
 <div data-widget="repo" data-slug="${t.slug}"></div>
@@ -62,7 +61,6 @@ ${t.note ? `\n> [!note] About this mirror\n> ${t.note}\n` : ''}
 ## Docs
 
 - Official: ${t.docs}
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/${OWNER}/${t.repo}/blob/main/AGENT-STACK.md)
 - Claude Code skill: \`agentstack-${t.slug}\`
 `;
   fs.writeFileSync(path.join(out, `${t.name}.md`), note);

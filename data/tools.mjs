@@ -1,5 +1,5 @@
 // Agent Stack — tool catalogue. Curated and written by Chaitanya Dhamdhere.
-// Each entry drives: the site note, the mirror's AGENT-STACK.md, the Claude Code skill
+// Each entry drives: the site note, the Claude Code skill
 // and the local doctor check. Upstream projects keep their own licenses and authors.
 
 export const OWNER = 'chaitu0608';
@@ -43,7 +43,7 @@ console.log(res.text);`,
     org: 'Google / Firebase', layer: 'brains', license: 'Apache-2.0',
     tagline: 'Open-source framework for AI apps and agents in TypeScript, Go and Python.',
     what: 'A full framework on top of models: typed flows, tools, prompts as files, structured output, RAG, agents with sessions and middleware, and a local Developer UI with traces and evaluations. One API across Gemini, Claude, OpenAI, Ollama and more.',
-    role: 'The orchestrator brain. Each swarm agent becomes a flow with tools; the Developer UI shows every step. My mirror is ai-flow-kit, with an 11-chapter guide.',
+    role: 'The orchestrator brain. Each swarm agent becomes a flow with tools; the Developer UI shows every step.',
     install: 'npm install genkit @genkit-ai/google-genai && npm install -g genkit-cli',
     lang: 'ts',
     quickstart: `import { genkit, z } from 'genkit';
@@ -216,7 +216,7 @@ PY`,
     tagline: 'Generative UI: agents answer with real widgets instead of walls of text.',
     what: 'A protocol plus renderers (web, Flutter, others) and agent SDKs. The agent streams a declarative JSON description of components and data; the client renders them natively from a trusted catalogue, so generated UI stays safe.',
     role: 'The output face. Agents return forms, cards, tables and charts that the user can act on.',
-    install: 'git clone https://github.com/chaitu0608/A2UI && see samples/',
+    install: 'git clone https://github.com/google/A2UI  # then see samples/',
     lang: 'json',
     quickstart: `{
   "surfaceUpdate": {
@@ -367,11 +367,11 @@ tests:
   },
   {
     slug: 'langfuse', repo: 'langfuse', upstream: 'langfuse/langfuse', name: 'Langfuse',
-    org: 'Langfuse (ClickHouse)', layer: 'guards', license: 'MIT core (ee/ excluded)',
+    org: 'Langfuse (ClickHouse)', layer: 'guards', license: 'MIT core + commercial ee/',
     tagline: 'Open-source tracing for every step, token and dollar of every run.',
     what: 'An LLM engineering platform: traces and spans for every call, cost and latency dashboards, prompt management with versions, datasets and evaluations, and user feedback. Self-host with Docker or use the cloud; SDKs for Python and JS plus OpenTelemetry.',
     role: 'The flight recorder. Every agent call in the swarm is a span, so you can see where time and money went and replay failures.',
-    install: 'git clone https://github.com/chaitu0608/langfuse && cd langfuse && docker compose up',
+    install: 'git clone https://github.com/langfuse/langfuse && cd langfuse && docker compose up',
     lang: 'python',
     quickstart: `from langfuse import observe
 
@@ -383,7 +383,6 @@ plan("Write release notes")   # set LANGFUSE_PUBLIC_KEY / SECRET_KEY / HOST`,
     steps: ['Run Langfuse (docker compose up) or create a cloud project.', 'Set LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST.', 'Decorate functions with @observe or use the OTel integration.', 'Build dashboards and evals from traces.'],
     pairs: ['promptfoo', 'genkit', 'adk-web'],
     docs: 'https://langfuse.com/docs',
-    note: 'The mirror contains the MIT-licensed core only. The ee/ directories are under Langfuse\'s commercial Enterprise license, which forbids redistribution, so they are not included. Use the upstream repo for enterprise features.',
     check: { cmd: 'python3 -c "import langfuse"', kind: 'py' },
   },
   {
@@ -408,14 +407,14 @@ docker run --rm --runtime=runsc python:3.12 \\
     org: 'Gitleaks', layer: 'guards', license: 'MIT',
     tagline: 'Catches API keys and secrets before they land in a commit.',
     what: 'A fast scanner for hard-coded secrets in git history, directories or stdin, with 150+ built-in rules, custom rules in TOML, baselines and allowlists. Runs as a pre-commit hook, in CI, or as a one-off scan.',
-    role: 'The leak guard. Agents commit a lot; Gitleaks blocks any commit that contains a key. Every mirror in this stack runs it in CI.',
+    role: 'The leak guard. Agents commit a lot; Gitleaks blocks any commit that contains a key.',
     install: 'brew install gitleaks',
     lang: 'bash',
     quickstart: `gitleaks git -v                 # scan this repo's history
 gitleaks dir -v ./ --redact     # scan files
 gitleaks git --report-path gitleaks-report.json
 # pre-commit: add the gitleaks hook to .pre-commit-config.yaml`,
-    steps: ['brew install gitleaks (or Docker/binary).', 'Scan history once; rotate anything found.', 'Add a pre-commit hook.', 'Add the CI scan (see .github/workflows/secret-scan.yml in every mirror).'],
+    steps: ['brew install gitleaks (or Docker/binary).', 'Scan history once; rotate anything found.', 'Add a pre-commit hook.', 'Add a CI scan on every push.'],
     pairs: ['github-mcp-server', 'promptfoo'],
     docs: 'https://github.com/gitleaks/gitleaks',
     check: { cmd: 'gitleaks version', kind: 'bin' },
@@ -426,13 +425,8 @@ export const starterPack = ['conductor', 'markitdown', 'promptfoo', 'genkit', 'g
 
 export const myProjects = [
   {
-    repo: 'ai-flow-kit',
-    name: 'AI Flow Kit',
-    blurb: 'Multi-language AI app framework (TypeScript, Go, Python) with an 11-chapter documentation set I wrote: concepts, architecture, every SDK, CLI, plugins, deployment.',
-  },
-  {
     repo: 'agent-stack',
     name: 'Agent Stack',
-    blurb: 'This site: the swarm architecture guide, the doctor CLI that reports live connections, the Claude Code skills and the activity dashboard.',
+    blurb: 'This site: the swarm architecture guide, the doctor CLI that reports live connections, 21 Claude Code skills and the live upstream activity dashboard.',
   },
 ];

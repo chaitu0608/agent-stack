@@ -2,7 +2,6 @@
 tags: [tool, brains]
 layer: Brains
 upstream: googleapis/js-genai
-mirror: chaitu0608/js-genai
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 The official TypeScript/JavaScript SDK for Gemini and Vertex AI.
 
-Layer: [[Brains]] · Mirror: [chaitu0608/js-genai](https://github.com/chaitu0608/js-genai) · Upstream: [googleapis/js-genai](https://github.com/googleapis/js-genai) by Google · Apache-2.0
+Layer: [[Brains]] · Official repo: [googleapis/js-genai](https://github.com/googleapis/js-genai) by Google · Apache-2.0
 
 ## What it is
 
@@ -60,5 +59,4 @@ console.log(res.text);
 ## Docs
 
 - Official: https://googleapis.github.io/js-genai/
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/js-genai/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-js-genai`

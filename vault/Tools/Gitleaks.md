@@ -2,7 +2,6 @@
 tags: [tool, guards, starter]
 layer: Guards
 upstream: gitleaks/gitleaks
-mirror: chaitu0608/gitleaks
 license: MIT
 ---
 
@@ -10,7 +9,7 @@ license: MIT
 
 Catches API keys and secrets before they land in a commit.
 
-Layer: [[Guards]] · Mirror: [chaitu0608/gitleaks](https://github.com/chaitu0608/gitleaks) · Upstream: [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) by Gitleaks · MIT
+Layer: [[Guards]] · Official repo: [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) by Gitleaks · MIT
 
 ## What it is
 
@@ -18,7 +17,7 @@ A fast scanner for hard-coded secrets in git history, directories or stdin, with
 
 ## Its job in the swarm
 
-The leak guard. Agents commit a lot; Gitleaks blocks any commit that contains a key. Every mirror in this stack runs it in CI.
+The leak guard. Agents commit a lot; Gitleaks blocks any commit that contains a key.
 
 ## Install
 
@@ -40,7 +39,7 @@ gitleaks git --report-path gitleaks-report.json
 1. brew install gitleaks (or Docker/binary).
 2. Scan history once; rotate anything found.
 3. Add a pre-commit hook.
-4. Add the CI scan (see .github/workflows/secret-scan.yml in every mirror).
+4. Add a CI scan on every push.
 
 ## Works with
 
@@ -54,5 +53,4 @@ gitleaks git --report-path gitleaks-report.json
 ## Docs
 
 - Official: https://github.com/gitleaks/gitleaks
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/gitleaks/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-gitleaks`

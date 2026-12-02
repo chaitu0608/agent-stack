@@ -2,7 +2,6 @@
 tags: [tool, brains]
 layer: Brains
 upstream: google-gemini/genai-processors
-mirror: chaitu0608/genai-processors
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Python library for async, parallel, streaming Gemini pipelines.
 
-Layer: [[Brains]] · Mirror: [chaitu0608/genai-processors](https://github.com/chaitu0608/genai-processors) · Upstream: [google-gemini/genai-processors](https://github.com/google-gemini/genai-processors) by Google · Apache-2.0
+Layer: [[Brains]] · Official repo: [google-gemini/genai-processors](https://github.com/google-gemini/genai-processors) by Google · Apache-2.0
 
 ## What it is
 
@@ -59,5 +58,4 @@ async for part in pipeline(content_api.stream_content(["Summarise this"])):
 ## Docs
 
 - Official: https://github.com/google-gemini/genai-processors
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/genai-processors/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-genai-processors`

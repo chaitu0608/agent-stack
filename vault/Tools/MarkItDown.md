@@ -2,7 +2,6 @@
 tags: [tool, eyes, starter]
 layer: Eyes
 upstream: microsoft/markitdown
-mirror: chaitu0608/markitdown
 license: MIT
 ---
 
@@ -10,7 +9,7 @@ license: MIT
 
 Turns PDF, Word, Excel, PowerPoint, HTML, images and audio into clean Markdown.
 
-Layer: [[Eyes]] · Mirror: [chaitu0608/markitdown](https://github.com/chaitu0608/markitdown) · Upstream: [microsoft/markitdown](https://github.com/microsoft/markitdown) by Microsoft · MIT
+Layer: [[Eyes]] · Official repo: [microsoft/markitdown](https://github.com/microsoft/markitdown) by Microsoft · MIT
 
 ## What it is
 
@@ -58,5 +57,4 @@ PY
 ## Docs
 
 - Official: https://github.com/microsoft/markitdown
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/markitdown/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-markitdown`

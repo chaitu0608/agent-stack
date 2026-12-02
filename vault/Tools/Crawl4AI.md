@@ -2,7 +2,6 @@
 tags: [tool, eyes]
 layer: Eyes
 upstream: unclecode/crawl4ai
-mirror: chaitu0608/crawl4ai
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Open-source crawler that turns any website into LLM-ready Markdown.
 
-Layer: [[Eyes]] · Mirror: [chaitu0608/crawl4ai](https://github.com/chaitu0608/crawl4ai) · Upstream: [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) by Crawl4AI community · Apache-2.0
+Layer: [[Eyes]] · Official repo: [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) by Crawl4AI community · Apache-2.0
 
 ## What it is
 
@@ -60,5 +59,4 @@ asyncio.run(main())
 ## Docs
 
 - Official: https://docs.crawl4ai.com
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/crawl4ai/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-crawl4ai`

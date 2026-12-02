@@ -2,7 +2,6 @@
 tags: [tool, memory]
 layer: Memory
 upstream: mem0ai/mem0
-mirror: chaitu0608/mem0
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 A memory layer so agents remember users, decisions and past runs.
 
-Layer: [[Memory]] · Mirror: [chaitu0608/mem0](https://github.com/chaitu0608/mem0) · Upstream: [mem0ai/mem0](https://github.com/mem0ai/mem0) by Mem0 · Apache-2.0
+Layer: [[Memory]] · Official repo: [mem0ai/mem0](https://github.com/mem0ai/mem0) by Mem0 · Apache-2.0
 
 ## What it is
 
@@ -58,5 +57,4 @@ print(hits)
 ## Docs
 
 - Official: https://docs.mem0.ai
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/mem0/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-mem0`

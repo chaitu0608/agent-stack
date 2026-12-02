@@ -2,7 +2,6 @@
 tags: [tool, hands]
 layer: Hands
 upstream: googleapis/gcloud-mcp
-mirror: chaitu0608/gcloud-mcp
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Agents drive Google Cloud through the gcloud CLI in plain language.
 
-Layer: [[Hands]] · Mirror: [chaitu0608/gcloud-mcp](https://github.com/chaitu0608/gcloud-mcp) · Upstream: [googleapis/gcloud-mcp](https://github.com/googleapis/gcloud-mcp) by Google Cloud · Apache-2.0
+Layer: [[Hands]] · Official repo: [googleapis/gcloud-mcp](https://github.com/googleapis/gcloud-mcp) by Google Cloud · Apache-2.0
 
 ## What it is
 
@@ -55,5 +54,4 @@ npx -y @google-cloud/gcloud-mcp init --agent=gemini-cli
 ## Docs
 
 - Official: https://github.com/googleapis/gcloud-mcp
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/gcloud-mcp/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-gcloud-mcp`

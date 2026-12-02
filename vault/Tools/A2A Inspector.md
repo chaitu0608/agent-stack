@@ -2,7 +2,6 @@
 tags: [tool, faces]
 layer: Faces
 upstream: a2aproject/a2a-inspector
-mirror: chaitu0608/a2a-inspector
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Inspect, debug and validate A2A agents in your browser.
 
-Layer: [[Faces]] · Mirror: [chaitu0608/a2a-inspector](https://github.com/chaitu0608/a2a-inspector) · Upstream: [a2aproject/a2a-inspector](https://github.com/a2aproject/a2a-inspector) by A2A Project (Linux Foundation) · Apache-2.0
+Layer: [[Faces]] · Official repo: [a2aproject/a2a-inspector](https://github.com/a2aproject/a2a-inspector) by A2A Project (Linux Foundation) · Apache-2.0
 
 ## What it is
 
@@ -52,5 +51,4 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/a2aproject/a2a-inspector
 ## Docs
 
 - Official: https://github.com/a2aproject/a2a-inspector
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/a2a-inspector/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-a2a-inspector`

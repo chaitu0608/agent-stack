@@ -2,7 +2,6 @@
 tags: [tool, hands]
 layer: Hands
 upstream: GoogleCloudPlatform/cloud-run-mcp
-mirror: chaitu0608/cloud-run-mcp
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Lets agents deploy what they build straight to Cloud Run.
 
-Layer: [[Hands]] · Mirror: [chaitu0608/cloud-run-mcp](https://github.com/chaitu0608/cloud-run-mcp) · Upstream: [GoogleCloudPlatform/cloud-run-mcp](https://github.com/GoogleCloudPlatform/cloud-run-mcp) by Google Cloud · Apache-2.0
+Layer: [[Hands]] · Official repo: [GoogleCloudPlatform/cloud-run-mcp](https://github.com/GoogleCloudPlatform/cloud-run-mcp) by Google Cloud · Apache-2.0
 
 ## What it is
 
@@ -56,5 +55,4 @@ gemini extensions install https://github.com/GoogleCloudPlatform/cloud-run-mcp
 ## Docs
 
 - Official: https://github.com/GoogleCloudPlatform/cloud-run-mcp
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/cloud-run-mcp/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-cloud-run-mcp`

@@ -124,8 +124,7 @@ function page(n) {
   const props = t ? `<div class="props">
       <span><b>layer</b> ${layers.find((l) => l.id === t.layer).name}</span>
       <span><b>license</b> ${esc(t.license)}</span>
-      <span><b>upstream</b> <a href="https://github.com/${t.upstream}" target="_blank" rel="noopener">${t.upstream}</a></span>
-      <span><b>mirror</b> <a href="https://github.com/${OWNER}/${t.repo}" target="_blank" rel="noopener">${OWNER}/${t.repo}</a></span>
+      <span><b>official repo</b> <a href="https://github.com/${t.upstream}" target="_blank" rel="noopener">${t.upstream}</a></span>
     </div>` : (n.meta.tags ? `<div class="props">${n.meta.tags.map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div>` : '');
   return `<!doctype html>
 <html lang="en">
@@ -191,7 +190,7 @@ fs.copyFileSync(path.join(root, 'site', 'favicon.svg'), path.join(out, 'favicon.
 const data = {
   owner: OWNER, author: AUTHOR,
   layers, starterPack, myProjects,
-  tools: tools.map(({ slug, repo, upstream, name, org, layer, license, tagline, check, docs, starter }) => ({ slug, repo, upstream, name, org, layer, license, tagline, check: check ? check.cmd : null, docs, starter: !!starter || starterPack.includes(slug), href: '/' + slugify(name) })),
+  tools: tools.map(({ slug, upstream, name, org, layer, license, tagline, check, docs, starter }) => ({ slug, upstream, name, org, layer, license, tagline, check: check ? check.cmd : null, docs, starter: !!starter || starterPack.includes(slug), href: '/' + slugify(name) })),
   notes: notes.map((n) => ({ title: n.title, href: hrefOf(n), folder: n.folder, layer: toolByName[n.title]?.layer || (n.folder === 'Layers' ? layers.find((l) => l.name === n.title)?.id : null), links: [...n.links] })),
 };
 fs.writeFileSync(path.join(out, 'data.json'), JSON.stringify(data));

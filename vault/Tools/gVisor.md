@@ -2,7 +2,6 @@
 tags: [tool, guards]
 layer: Guards
 upstream: google/gvisor
-mirror: chaitu0608/gvisor
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 An application kernel: agent-written code runs isolated from your machine.
 
-Layer: [[Guards]] · Mirror: [chaitu0608/gvisor](https://github.com/chaitu0608/gvisor) · Upstream: [google/gvisor](https://github.com/google/gvisor) by Google · Apache-2.0
+Layer: [[Guards]] · Official repo: [google/gvisor](https://github.com/google/gvisor) by Google · Apache-2.0
 
 ## What it is
 
@@ -54,5 +53,4 @@ docker run --rm --runtime=runsc python:3.12 \
 ## Docs
 
 - Official: https://gvisor.dev/docs/
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/gvisor/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-gvisor`

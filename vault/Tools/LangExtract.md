@@ -2,7 +2,6 @@
 tags: [tool, memory]
 layer: Memory
 upstream: google/langextract
-mirror: chaitu0608/langextract
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Turns messy text into structured data and links every field to its exact source span.
 
-Layer: [[Memory]] · Mirror: [chaitu0608/langextract](https://github.com/chaitu0608/langextract) · Upstream: [google/langextract](https://github.com/google/langextract) by Google · Apache-2.0
+Layer: [[Memory]] · Official repo: [google/langextract](https://github.com/google/langextract) by Google · Apache-2.0
 
 ## What it is
 
@@ -63,5 +62,4 @@ lx.io.save_annotated_documents([result], output_name="out.jsonl")
 ## Docs
 
 - Official: https://github.com/google/langextract
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/langextract/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-langextract`

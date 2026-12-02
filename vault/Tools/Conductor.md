@@ -2,7 +2,6 @@
 tags: [tool, memory, starter]
 layer: Memory
 upstream: gemini-cli-extensions/conductor
-mirror: chaitu0608/conductor
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Spec-driven development: project context lives in the repo, so every agent starts out knowing it.
 
-Layer: [[Memory]] · Mirror: [chaitu0608/conductor](https://github.com/chaitu0608/conductor) · Upstream: [gemini-cli-extensions/conductor](https://github.com/gemini-cli-extensions/conductor) by Google (Gemini CLI extensions) · Apache-2.0
+Layer: [[Memory]] · Official repo: [gemini-cli-extensions/conductor](https://github.com/gemini-cli-extensions/conductor) by Google (Gemini CLI extensions) · Apache-2.0
 
 ## What it is
 
@@ -56,5 +55,4 @@ gemini extensions install https://github.com/gemini-cli-extensions/conductor
 ## Docs
 
 - Official: https://github.com/gemini-cli-extensions/conductor
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/conductor/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-conductor`

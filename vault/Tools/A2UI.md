@@ -2,7 +2,6 @@
 tags: [tool, faces]
 layer: Faces
 upstream: google/A2UI
-mirror: chaitu0608/A2UI
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Generative UI: agents answer with real widgets instead of walls of text.
 
-Layer: [[Faces]] · Mirror: [chaitu0608/A2UI](https://github.com/chaitu0608/A2UI) · Upstream: [google/A2UI](https://github.com/google/A2UI) by Google · Apache-2.0
+Layer: [[Faces]] · Official repo: [google/A2UI](https://github.com/google/A2UI) by Google · Apache-2.0
 
 ## What it is
 
@@ -23,7 +22,7 @@ The output face. Agents return forms, cards, tables and charts that the user can
 ## Install
 
 ```bash
-git clone https://github.com/chaitu0608/A2UI && see samples/
+git clone https://github.com/google/A2UI  # then see samples/
 ```
 
 ## Quick start
@@ -60,5 +59,4 @@ git clone https://github.com/chaitu0608/A2UI && see samples/
 ## Docs
 
 - Official: https://a2ui.org
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/A2UI/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-a2ui`

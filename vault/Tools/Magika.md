@@ -2,7 +2,6 @@
 tags: [tool, eyes]
 layer: Eyes
 upstream: google/magika
-mirror: chaitu0608/magika
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 AI file-type detection that knows what a file really is, even when the name lies.
 
-Layer: [[Eyes]] · Mirror: [chaitu0608/magika](https://github.com/chaitu0608/magika) · Upstream: [google/magika](https://github.com/google/magika) by Google · Apache-2.0
+Layer: [[Eyes]] · Official repo: [google/magika](https://github.com/google/magika) by Google · Apache-2.0
 
 ## What it is
 
@@ -57,5 +56,4 @@ PY
 ## Docs
 
 - Official: https://securityresearch.google/magika/
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/magika/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-magika`

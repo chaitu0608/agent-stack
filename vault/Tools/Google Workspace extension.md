@@ -2,7 +2,6 @@
 tags: [tool, hands]
 layer: Hands
 upstream: gemini-cli-extensions/workspace
-mirror: chaitu0608/workspace
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 Gmail, Docs, Sheets, Slides, Chat and Calendar for your agents, from the terminal.
 
-Layer: [[Hands]] · Mirror: [chaitu0608/workspace](https://github.com/chaitu0608/workspace) · Upstream: [gemini-cli-extensions/workspace](https://github.com/gemini-cli-extensions/workspace) by Google (Gemini CLI extensions) · Apache-2.0
+Layer: [[Hands]] · Official repo: [gemini-cli-extensions/workspace](https://github.com/gemini-cli-extensions/workspace) by Google (Gemini CLI extensions) · Apache-2.0
 
 ## What it is
 
@@ -53,5 +52,4 @@ gemini
 ## Docs
 
 - Official: https://github.com/gemini-cli-extensions/workspace
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/workspace/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-workspace`

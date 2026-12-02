@@ -2,7 +2,6 @@
 tags: [tool, guards, starter]
 layer: Guards
 upstream: promptfoo/promptfoo
-mirror: chaitu0608/promptfoo
 license: MIT
 ---
 
@@ -10,7 +9,7 @@ license: MIT
 
 Tests and red-teams your prompts and agents before your users do.
 
-Layer: [[Guards]] · Mirror: [chaitu0608/promptfoo](https://github.com/chaitu0608/promptfoo) · Upstream: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) by Promptfoo · MIT
+Layer: [[Guards]] · Official repo: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) by Promptfoo · MIT
 
 ## What it is
 
@@ -62,5 +61,4 @@ tests:
 ## Docs
 
 - Official: https://www.promptfoo.dev/docs/intro/
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/promptfoo/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-promptfoo`

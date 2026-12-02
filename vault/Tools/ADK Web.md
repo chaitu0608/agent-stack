@@ -2,7 +2,6 @@
 tags: [tool, faces]
 layer: Faces
 upstream: google/adk-web
-mirror: chaitu0608/adk-web
 license: Apache-2.0
 ---
 
@@ -10,7 +9,7 @@ license: Apache-2.0
 
 The Agent Development Kit developer UI: watch every agent, tool call and event live.
 
-Layer: [[Faces]] · Mirror: [chaitu0608/adk-web](https://github.com/chaitu0608/adk-web) · Upstream: [google/adk-web](https://github.com/google/adk-web) by Google · Apache-2.0
+Layer: [[Faces]] · Official repo: [google/adk-web](https://github.com/google/adk-web) by Google · Apache-2.0
 
 ## What it is
 
@@ -54,5 +53,4 @@ adk web                   # opens the developer UI
 ## Docs
 
 - Official: https://google.github.io/adk-docs/
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/adk-web/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-adk-web`

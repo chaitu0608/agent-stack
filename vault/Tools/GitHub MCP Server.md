@@ -2,7 +2,6 @@
 tags: [tool, hands]
 layer: Hands
 upstream: github/github-mcp-server
-mirror: chaitu0608/github-mcp-server
 license: MIT
 ---
 
@@ -10,7 +9,7 @@ license: MIT
 
 GitHub's official MCP server: code, issues, PRs and Actions for your agents.
 
-Layer: [[Hands]] · Mirror: [chaitu0608/github-mcp-server](https://github.com/chaitu0608/github-mcp-server) · Upstream: [github/github-mcp-server](https://github.com/github/github-mcp-server) by GitHub · MIT
+Layer: [[Hands]] · Official repo: [github/github-mcp-server](https://github.com/github/github-mcp-server) by GitHub · MIT
 
 ## What it is
 
@@ -62,5 +61,4 @@ docker pull ghcr.io/github/github-mcp-server
 ## Docs
 
 - Official: https://github.com/github/github-mcp-server
-- Swarm guide in the mirror: [AGENT-STACK.md](https://github.com/chaitu0608/github-mcp-server/blob/main/AGENT-STACK.md)
 - Claude Code skill: `agentstack-github-mcp-server`

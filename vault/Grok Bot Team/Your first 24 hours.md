@@ -6,6 +6,8 @@ tags: [guide, grok-bot, starter]
 
 ## Tonight (~90 min)
 
+<div data-widget="checklist" data-key="tonight"></div>
+
 | Time | Do |
 |---|---|
 | 0:00 | Install the app on desktop and phone, sign in, set your time zone |
@@ -17,6 +19,8 @@ tags: [guide, grok-bot, starter]
 | 1:20 | Open every routine, check its time, press Test, confirm Log.md got a line |
 
 ## Tomorrow
+
+<div data-widget="checklist" data-key="tomorrow"></div>
 
 - **7:30 AM** — read the first brief, approve or deny each card. Fix anything with "remember this".
 - **Evening** — "hire the rest" ([[Ghostwriter]], [[Market Watcher]], [[Librarian]]) and make the Team group chat.

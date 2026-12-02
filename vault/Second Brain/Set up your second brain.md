@@ -6,6 +6,8 @@ tags: [guide, second-brain, starter]
 
 About 30 minutes. No code.
 
+<div data-widget="checklist" data-key="second-brain"></div>
+
 1. **Make the vault.** In Obsidian, create a vault with `raw/`, `wiki/`, `index.md`, `log.md` and `AGENTS.md` (copy the [[AGENTS.md template]]).
 2. **Install the clipper.** [[Obsidian Web Clipper]] → set its default folder to `raw/`.
 3. **Install Agent Client.** Settings → Community plugins → Browse → [[Agent Client]] → Install → Enable. Pick an agent you already use (Claude Code, Codex, Gemini CLI, Grok Build…).

@@ -6,6 +6,14 @@ tags: [guide, grok-bot]
 
 Every run and every reply uses your plan's allowance. Slow schedules do more than fast ones that mostly find nothing.
 
+## Plan your team
+
+Toggle bots to see your weekly runs and when they fire. Your choice is saved in this browser.
+
+<div data-widget="planner"></div>
+
+## Default schedule
+
 | Bot | Schedule | Runs/week |
 |---|---|---|
 | [[Chief]] | weekdays 7:30 AM, Sun 6:00 PM | 6 |

@@ -95,7 +95,7 @@ for (const n of notes) n.backlinks = notes.filter((o) => o !== n && o.links.has(
 
 // ── sidebar tree ──
 const order = ['', 'Swarm', 'Second Brain', 'Grok Bot Team', 'Layers', 'Tools'];
-const swarmOrder = ['What is an agent swarm', 'The six layers', 'Starter pack', 'Connections', 'Swarm architecture', 'Swarm strategies', 'Live activity', 'Safety rules'];
+const swarmOrder = ['What is an agent swarm', 'The six layers', 'Build your swarm', 'Starter pack', 'Connections', 'Swarm architecture', 'Swarm strategies', 'Live activity', 'Safety rules'];
 const layerOrder = layers.map((l) => l.name);
 const brainOrder = ['Second brain overview', 'Set up your second brain', 'The three wiki bots', 'AGENTS.md template'];
 const grokOrder = ['Grok Bot team overview', 'Step 1 · Safety net', 'Step 2 · Team Builder', 'Chief', 'Researcher', 'Money Hunter', 'Ghostwriter', 'Market Watcher', 'Librarian', 'Shared team vault', 'Bot handoffs', 'Weekly schedule and cost', 'Your first 24 hours', 'Mistakes to avoid', 'Grok Bot links'];
@@ -196,6 +196,7 @@ fs.cpSync(path.join(root, 'site', 'fx'), path.join(out, 'fx'), { recursive: true
 const data = {
   owner: OWNER, author: AUTHOR,
   layers, starterPack, myProjects, links,
+  installs: Object.fromEntries(tools.map((t) => [t.slug, /^(#|Obsidian|Install )/.test(t.install) ? `# ${t.name}: ${t.install.replace(/^#\s*/, '')}` : t.install])),
   tools: tools.map(({ slug, upstream, url, name, org, layer, license, short, tagline, check, docs, starter }) => ({ slug, upstream, url: url || `https://github.com/${upstream}`, name, org, layer, license, short, tagline, check: check ? check.cmd : null, docs, starter: !!starter || starterPack.includes(slug), href: '/' + slugify(name) })),
   notes: notes.map((n) => ({ title: n.title, href: hrefOf(n), folder: n.folder, layer: toolByName[n.title]?.layer || (n.folder === 'Layers' ? layers.find((l) => l.name === n.title)?.id : null), links: [...n.links] })),
 };

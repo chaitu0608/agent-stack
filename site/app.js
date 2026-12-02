@@ -25,12 +25,16 @@
   document.addEventListener('click', (e) => {
     if (left.classList.contains('open') && !left.contains(e.target) && !e.target.closest('[data-toggle-left]')) left.classList.remove('open');
   });
-  $$('pre').forEach((pre) => {
-    const b = document.createElement('button');
-    b.className = 'copy'; b.type = 'button'; b.textContent = 'copy';
-    b.addEventListener('click', () => { navigator.clipboard.writeText(pre.innerText.replace(/\ncopy$/, '')); b.textContent = 'copied'; setTimeout(() => (b.textContent = 'copy'), 1200); });
-    pre.appendChild(b);
-  });
+  function addCopy(root = document) {
+    $$('pre', root).forEach((pre) => {
+      if ($('.copy', pre)) return;
+      const b = document.createElement('button');
+      b.className = 'copy'; b.type = 'button'; b.textContent = 'copy';
+      b.addEventListener('click', () => { navigator.clipboard.writeText($('code', pre)?.innerText ?? pre.innerText); b.textContent = 'copied'; setTimeout(() => (b.textContent = 'copy'), 1200); });
+      pre.appendChild(b);
+    });
+  }
+  addCopy();
 
   const sw = $('.switcher'), swIn = $('input', sw), swList = $('ul', sw);
   let sel = 0, hits = [];
@@ -211,10 +215,195 @@
 
     async glance(el) {
       await dataP;
-      el.innerHTML = DATA.layers.map((l) => `<h3 class="glance-h"><i class="dot" data-layer="${l.id}"></i>${esc(l.name)}</h3>
-        <table class="glance"><tbody>${DATA.tools.filter((t) => t.layer === l.id).map((t) => `<tr>
+      el.innerHTML = `<div class="toolbar glance-bar">
+          <input class="field" type="search" placeholder="Filter tools…" aria-label="Filter tools">
+          <div class="chips" role="group" aria-label="Filter by layer">
+            <button type="button" class="chip on" data-chip="all">All</button>
+            ${DATA.layers.map((l) => `<button type="button" class="chip" data-chip="${l.id}"><i class="dot" data-layer="${l.id}"></i>${esc(l.name)}</button>`).join('')}
+          </div>
+          <span class="count-out" aria-live="polite"></span>
+        </div>
+        <div class="glance-body">${DATA.layers.map((l) => `<section data-glance="${l.id}"><h3 class="glance-h"><i class="dot" data-layer="${l.id}"></i>${esc(l.name)}</h3>
+        <table class="glance"><tbody>${DATA.tools.filter((t) => t.layer === l.id).map((t) => `<tr data-q="${esc((t.name + ' ' + t.short + ' ' + t.org + ' ' + t.tagline).toLowerCase())}">
           <td><a href="${t.href}">${esc(t.name)}</a></td><td>${esc(t.short)}</td>
-          <td class="by">${esc(t.org)}</td></tr>`).join('')}</tbody></table>`).join('');
+          <td class="by">${esc(t.org)}</td></tr>`).join('')}</tbody></table></section>`).join('')}</div>`;
+      let layer = 'all';
+      const input = $('input', el), out = $('.count-out', el);
+      const apply = () => {
+        const q = input.value.trim().toLowerCase(); let shown = 0;
+        $$('section[data-glance]', el).forEach((sec) => {
+          let any = 0;
+          $$('tr', sec).forEach((tr) => { const ok = (layer === 'all' || sec.dataset.glance === layer) && (!q || tr.dataset.q.includes(q)); tr.hidden = !ok; any += ok; });
+          sec.hidden = !any; shown += any;
+        });
+        out.textContent = `${shown} of ${DATA.tools.length}`;
+      };
+      input.addEventListener('input', apply);
+      $$('.chip', el).forEach((c) => c.addEventListener('click', () => { layer = c.dataset.chip; $$('.chip', el).forEach((x) => x.classList.toggle('on', x === c)); apply(); }));
+      apply();
+    },
+
+    // ── Swarm Builder ──
+    async builder(el) {
+      await dataP;
+      const goals = [
+        { id: 'docs', label: 'Read PDFs, Office files and uploads', tools: ['magika', 'markitdown', 'langextract'] },
+        { id: 'web', label: 'Research the web', tools: ['crawl4ai', 'langextract'] },
+        { id: 'code', label: 'Write and ship code', tools: ['conductor', 'github-mcp-server', 'gvisor', 'gitleaks'] },
+        { id: 'deploy', label: 'Deploy to the cloud', tools: ['cloud-run-mcp', 'gcloud-mcp'] },
+        { id: 'office', label: 'Email, docs and calendar', tools: ['workspace'] },
+        { id: 'memory', label: 'Remember users and past runs', tools: ['mem0'] },
+        { id: 'wiki', label: 'Keep a second-brain wiki', tools: ['llm-wiki', 'obsidian-agent-client', 'obsidian-skills', 'qmd', 'obsidian-clipper'] },
+        { id: 'ui', label: 'Show results as real UI', tools: ['a2ui'] },
+        { id: 'multi', label: 'Agents talking to other agents', tools: ['a2a-inspector', 'adk-web'] },
+        { id: 'safe', label: 'Production safety and cost tracking', tools: ['promptfoo', 'langfuse', 'gitleaks'] },
+      ];
+      const langs = { ts: { label: 'TypeScript', brain: ['genkit', 'js-genai'] }, py: { label: 'Python', brain: ['genai-processors', 'genkit'] }, go: { label: 'Go', brain: ['genkit'] } };
+      const st0 = new URLSearchParams(location.hash.slice(1));
+      const state = { goals: new Set((st0.get('g') || 'docs,code,safe').split(',').filter(Boolean)), lang: st0.get('l') || 'ts' };
+      el.innerHTML = `<div class="builder">
+        <fieldset><legend>1 · What should your swarm do?</legend><div class="opts">${goals.map((g) => `<label class="opt"><input type="checkbox" value="${g.id}"><span>${esc(g.label)}</span></label>`).join('')}</div></fieldset>
+        <fieldset><legend>2 · Your main language</legend><div class="opts row">${Object.entries(langs).map(([k, v]) => `<label class="opt"><input type="radio" name="lang" value="${k}"><span>${v.label}</span></label>`).join('')}</div></fieldset>
+        <div class="result" aria-live="polite"></div>
+      </div>`;
+      $$('input[type=checkbox]', el).forEach((c) => { c.checked = state.goals.has(c.value); });
+      $$('input[name=lang]', el).forEach((r) => { r.checked = r.value === state.lang; });
+      const byslug = Object.fromEntries(DATA.tools.map((t) => [t.slug, t]));
+      const render = () => {
+        const picked = new Set(langs[state.lang].brain);
+        goals.filter((g) => state.goals.has(g.id)).forEach((g) => g.tools.forEach((s) => picked.add(s)));
+        picked.add('promptfoo'); picked.add('gitleaks');
+        const tools = [...picked].map((s) => byslug[s]).filter(Boolean);
+        const why = (s) => goals.filter((g) => state.goals.has(g.id) && g.tools.includes(s)).map((g) => g.label.toLowerCase());
+        const install = tools.map((t) => DATA.installs[t.slug]).filter(Boolean);
+        location.replace(`#g=${[...state.goals].join(',')}&l=${state.lang}`);
+        $('.result', el).innerHTML = `
+          <div class="stats"><div class="stat"><b>${tools.length}</b><span>tools</span></div><div class="stat"><b>${new Set(tools.map((t) => t.layer)).size}</b><span>layers covered</span></div>
+          <div class="stat"><b>${state.goals.size}</b><span>goals</span></div><div class="stat"><b>${install.length}</b><span>install steps</span></div></div>
+          ${DATA.layers.map((l) => { const ts = tools.filter((t) => t.layer === l.id); return ts.length ? `<h3 class="glance-h"><i class="dot" data-layer="${l.id}"></i>${esc(l.name)}</h3><ul class="picks">${ts.map((t) => `<li><a href="${t.href}">${esc(t.name)}</a><span>${esc(why(t.slug)[0] ? 'for ' + why(t.slug).join(', ') : t.layer === 'brains' ? 'your ' + langs[state.lang].label + ' brain' : 'always on: ' + t.short.toLowerCase())}</span></li>`).join('')}</ul>` : ''; }).join('')}
+          <h3>Your install script</h3>
+          <pre><code>${esc('# Agent Stack — generated by the Swarm Builder\n' + install.join('\n') + '\n\n# then check what works\nnpx github:chaitu0608/agent-stack doctor')}</code></pre>
+          <p class="w-note">Share this exact stack: the link in your address bar keeps your choices.</p>`;
+        addCopy($('.result', el));
+      };
+      el.addEventListener('change', (e) => {
+        if (e.target.name === 'lang') state.lang = e.target.value;
+        else if (e.target.type === 'checkbox') e.target.checked ? state.goals.add(e.target.value) : state.goals.delete(e.target.value);
+        render();
+      });
+      render();
+    },
+
+    // ── Grok team planner ──
+    async planner(el) {
+      const bots = [
+        { id: 'Chief', runs: [[1, 7.5], [2, 7.5], [3, 7.5], [4, 7.5], [5, 7.5], [0, 18]] },
+        { id: 'Researcher', runs: [[1, 8]] },
+        { id: 'Money Hunter', runs: [[0, 18]], sale: 4 },
+        { id: 'Ghostwriter', runs: [[5, 16]] },
+        { id: 'Market Watcher', runs: [1, 2, 3, 4, 5].flatMap((d) => [[d, 9], [d, 21]]) },
+        { id: 'Librarian', runs: [[0, 23], [1, 23], [2, 23], [3, 23], [4, 23], [5, 23], [6, 23], [5, 17]] },
+      ];
+      const on = new Set(JSON.parse(localStorage.getItem('agentstack-team') || '["Chief","Researcher","Money Hunter"]'));
+      let sale = false;
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      el.innerHTML = `<div class="planner">
+        <div class="opts row">${bots.map((b) => `<label class="opt"><input type="checkbox" value="${b.id}"${on.has(b.id) ? ' checked' : ''}><span>${b.id}</span></label>`).join('')}
+        <label class="opt"><input type="checkbox" data-sale><span>Sale week</span></label></div>
+        <div class="stats"><div class="stat"><b data-o="runs"></b><span>runs a week</span></div><div class="stat"><b data-o="bots"></b><span>bots hired</span></div>
+        <div class="stat"><b data-o="busy"></b><span>busiest day</span></div><div class="stat"><b data-o="naive"></b><span>if one bot ran every 5 min</span></div></div>
+        <div class="heat" role="img" aria-label="Weekly schedule heatmap"></div>
+        <ul class="warn"></ul></div>`;
+      const draw = () => {
+        const grid = days.map(() => Array(24).fill(0)); let runs = 0;
+        bots.filter((b) => on.has(b.id)).forEach((b) => {
+          b.runs.forEach(([d, h]) => { grid[d][Math.floor(h)]++; runs++; });
+          if (sale && b.sale) for (let d = 0; d < 7; d++) { grid[d][9]++; runs++; }
+        });
+        const per = grid.map((r) => r.reduce((a, b) => a + b, 0));
+        $('[data-o=runs]', el).textContent = runs; $('[data-o=bots]', el).textContent = on.size;
+        $('[data-o=busy]', el).textContent = runs ? days[per.indexOf(Math.max(...per))] : '–';
+        $('[data-o=naive]', el).textContent = '2,016';
+        $('.heat', el).innerHTML = `<div></div>${Array.from({ length: 24 }, (_, h) => `<div class="hh">${h % 6 ? '' : h}</div>`).join('')}` +
+          days.map((d, i) => `<div class="hd">${d}</div>${grid[i].map((v, h) => `<div class="cell${v ? ' on' : ''}" style="--v:${Math.min(v, 3)}" title="${d} ${h}:00 — ${v} run${v === 1 ? '' : 's'}"></div>`).join('')}`).join('');
+        const w = [];
+        if (!on.has('Chief')) w.push('No Chief: nobody routes work or sends you the morning brief.');
+        if (on.size > 6) w.push('More than six bots: split jobs, not people.');
+        if (on.has('Ghostwriter') && !on.has('Researcher')) w.push('Ghostwriter only writes facts from notes. Without Researcher it has little to write from.');
+        if (!on.has('Librarian') && on.size >= 4) w.push('Four or more bots and no Librarian: the vault will get messy within weeks.');
+        if (sale && !on.has('Money Hunter')) w.push('Sale week is on, but Money Hunter is not hired.');
+        $('.warn', el).innerHTML = w.map((x) => `<li>${esc(x)}</li>`).join('') || '<li class="ok">Looks balanced. Remember: press Test on every new routine.</li>';
+        localStorage.setItem('agentstack-team', JSON.stringify([...on]));
+      };
+      el.addEventListener('change', (e) => {
+        if (e.target.hasAttribute('data-sale')) sale = e.target.checked;
+        else e.target.checked ? on.add(e.target.value) : on.delete(e.target.value);
+        draw();
+      });
+      draw();
+    },
+
+    // ── progress checklist (turns the list right after it into checkboxes) ──
+    async checklist(el) {
+      const list = el.nextElementSibling;
+      if (!list || !/^(OL|UL|TABLE)$/.test(list.tagName)) return;
+      const key = 'agentstack-check-' + (el.dataset.key || document.body.dataset.slug);
+      const done = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+      const items = list.tagName === 'TABLE' ? $$('tbody tr', list) : $$(':scope > li', list);
+      el.innerHTML = `<div class="progress"><div class="bar"><i></i></div><span></span><button type="button" class="btn small" data-reset>Reset</button></div>`;
+      const upd = () => {
+        const n = items.filter((_, i) => done.has(i)).length;
+        $('.bar i', el).style.width = `${(n / items.length) * 100}%`;
+        $('span', el).textContent = n === items.length ? `All ${n} done` : `${n} of ${items.length} done`;
+        localStorage.setItem(key, JSON.stringify([...done]));
+      };
+      items.forEach((it, i) => {
+        it.classList.add('check-item'); it.classList.toggle('done', done.has(i));
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'tick'; b.setAttribute('aria-pressed', done.has(i)); b.setAttribute('aria-label', 'Mark done');
+        b.addEventListener('click', () => { done.has(i) ? done.delete(i) : done.add(i); it.classList.toggle('done', done.has(i)); b.setAttribute('aria-pressed', done.has(i)); upd(); });
+        (it.tagName === 'TR' ? it.cells[0] : it).prepend(b);
+      });
+      $('[data-reset]', el).addEventListener('click', () => { done.clear(); items.forEach((it) => { it.classList.remove('done'); $('.tick', it).setAttribute('aria-pressed', false); }); upd(); });
+      upd();
+    },
+
+    // ── playable architecture ──
+    async playchain(el) {
+      await dataP;
+      const steps = [
+        { role: 'You', do: 'Ask: "Read these three vendor PDFs and open a PR that adds the best one as a dependency."', tools: [] },
+        { role: 'Planner', do: 'Reads conductor/ and Mem0 for context, writes a track with tasks: read, compare, change code, test, ship.', tools: ['conductor', 'mem0', 'genkit'] },
+        { role: 'Reader', do: 'Magika checks each upload is really a PDF, MarkItDown converts it, LangExtract pulls prices and limits with sources.', tools: ['magika', 'markitdown', 'langextract'] },
+        { role: 'Worker', do: 'A Genkit flow compares the facts and edits the code. Anything it runs goes through gVisor.', tools: ['genkit', 'gvisor'] },
+        { role: 'Tester', do: 'promptfoo checks the comparison prompt still passes; Gitleaks scans the diff for keys.', tools: ['promptfoo', 'gitleaks'] },
+        { role: 'Shipper', do: 'Opens a pull request through the GitHub MCP server and waits for your review. Nothing merges without you.', tools: ['github-mcp-server'] },
+        { role: 'Board', do: 'Langfuse holds the trace of every step; the Conductor plan is checked off; Mem0 remembers your choice.', tools: ['langfuse', 'conductor', 'mem0'] },
+      ];
+      const byslug = Object.fromEntries(DATA.tools.map((t) => [t.slug, t]));
+      el.innerHTML = `<div class="chain">
+        <ol class="lane">${steps.map((s, i) => `<li><button type="button" data-i="${i}"><b>${String(i).padStart(2, '0')}</b>${esc(s.role)}</button></li>`).join('')}</ol>
+        <div class="stage" aria-live="polite"></div>
+        <div class="toolbar"><button type="button" class="btn" data-prev>← Back</button><button type="button" class="btn" data-play>▶ Play</button><button type="button" class="btn" data-next>Next →</button></div></div>`;
+      let i = 0, timer = null;
+      const show = (n) => {
+        i = (n + steps.length) % steps.length; const s = steps[i];
+        $$('.lane button', el).forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('past', k < i); });
+        $('.stage', el).innerHTML = `<div class="hud-line">STEP ${String(i).padStart(2, '0')} / ${String(steps.length - 1).padStart(2, '0')} · ${esc(s.role.toUpperCase())}</div><p>${esc(s.do)}</p>
+          <div class="grid">${s.tools.map((t) => byslug[t]).filter(Boolean).map((t) => `<a class="card" href="${t.href}"><h5><i class="dot" data-layer="${t.layer}"></i>${esc(t.name)}</h5><p>${esc(t.short)}</p></a>`).join('')}</div>`;
+      };
+      const stop = () => { clearInterval(timer); timer = null; $('[data-play]', el).textContent = '▶ Play'; };
+      el.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.i) { stop(); show(+b.dataset.i); }
+        if (b.hasAttribute('data-next')) { stop(); show(i + 1); }
+        if (b.hasAttribute('data-prev')) { stop(); show(i - 1); }
+        if (b.hasAttribute('data-play')) {
+          if (timer) return stop();
+          b.textContent = '❚❚ Pause'; timer = setInterval(() => { if (i === steps.length - 1) return stop(); show(i + 1); }, 3200);
+        }
+      });
+      show(0);
     },
 
     async links(el) {

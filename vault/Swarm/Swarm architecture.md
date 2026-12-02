@@ -4,6 +4,14 @@ tags: [guide]
 
 # Swarm architecture
 
+## Play a task through the swarm
+
+Step through one real task, from your request to the pull request, and see which tools each role uses.
+
+<div data-widget="playchain"></div>
+
+## The map
+
 ```
             ┌──────────── you ────────────┐
             │ goal          approvals     │

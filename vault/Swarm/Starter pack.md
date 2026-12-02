@@ -8,6 +8,8 @@ Don't wire all twenty in one night. Start with these five, in order:
 
 <div data-widget="starter"></div>
 
+<div data-widget="checklist" data-key="starter"></div>
+
 | # | Tool | Why first | Install |
 |---|---|---|---|
 | 1 | [[Conductor]] | the swarm stops forgetting your project | `gemini extensions install https://github.com/gemini-cli-extensions/conductor` |

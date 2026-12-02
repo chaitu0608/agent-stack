@@ -244,15 +244,15 @@
     function step() {
       for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j]; let dx = a.x - b.x, dy = a.y - b.y; let d2 = dx * dx + dy * dy || 1;
-        const f = (labels ? 1800 : 600) / d2; const d = Math.sqrt(d2); dx /= d; dy /= d;
+        const f = (labels ? 9000 : 700) / d2; const d = Math.sqrt(d2); dx /= d; dy /= d;
         a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
       }
       edges.forEach(([i, j]) => {
         const a = nodes[i], b = nodes[j]; const dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy) || 1;
-        const f = (d - (labels ? 70 : 40)) * 0.02; a.vx += (dx / d) * f; a.vy += (dy / d) * f; b.vx -= (dx / d) * f; b.vy -= (dy / d) * f;
+        const f = (d - (labels ? 120 : 40)) * 0.015; a.vx += (dx / d) * f; a.vy += (dy / d) * f; b.vx -= (dx / d) * f; b.vy -= (dy / d) * f;
       });
       nodes.forEach((n) => {
-        n.vx += (W / 2 - n.x) * 0.004; n.vy += (H / 2 - n.y) * 0.004;
+        n.vx += (W / 2 - n.x) * (labels ? 0.0025 : 0.004); n.vy += (H / 2 - n.y) * (labels ? 0.0025 : 0.004);
         if (n !== drag) { n.x += n.vx * alpha; n.y += n.vy * alpha; }
         n.vx *= 0.6; n.vy *= 0.6;
       });

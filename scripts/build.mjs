@@ -191,6 +191,7 @@ for (const f of fs.readdirSync(out)) if (f.endsWith('.html')) fs.rmSync(path.joi
 for (const n of notes) fs.writeFileSync(path.join(out, `${n.slug}.html`), page(n));
 fs.copyFileSync(path.join(root, 'site', 'app.js'), path.join(out, 'app.js'));
 fs.copyFileSync(path.join(root, 'site', 'favicon.svg'), path.join(out, 'favicon.svg'));
+fs.cpSync(path.join(root, 'site', 'fx'), path.join(out, 'fx'), { recursive: true });
 
 const data = {
   owner: OWNER, author: AUTHOR,

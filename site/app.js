@@ -225,6 +225,7 @@
     async graph(el) {
       await dataP;
       el.innerHTML = `<div class="bp">
+          <div class="bp-ground" data-fx="dot-terrain" data-fx-seed="4" data-fx-params='{"horizon":0.55,"opacity":0.5,"calm":0,"speed":0.05,"spacing":16}'></div>
           <canvas class="graph-full" aria-label="3D graph of all notes and their links. Drag to orbit, scroll to zoom, click a node to open it."></canvas>
           <div class="hud tl">FIG. 01 / AGENT STACK / KNOWLEDGE GRAPH</div>
           <div class="hud tr" data-hud-stats></div>
@@ -233,6 +234,7 @@
         </div>
         <div class="legend">${DATA.layers.map((l) => `<span><i class="dot" data-layer="${l.id}"></i>${l.name}</span>`).join('')}<span><i class="dot"></i>Guides</span></div>`;
       graph3d($('.bp', el), DATA.notes);
+      mountFx(el);
     },
   };
 
@@ -459,6 +461,17 @@
     if (reduce) { for (let i = 0; i < 300; i++) step(); draw(); return; }
     (function loop() { step(); draw(); requestAnimationFrame(loop); })();
   }
+
+  // ── laser-scan effect (taste-skill fx runtime, dot-terrain) ──
+  async function mountFx(root = document) {
+    if (!root.querySelector('[data-fx]')) return;
+    const fx = (await import('/fx/fx.js')).default;
+    const palette = { bg: css('--bg'), surface: css('--panel'), ink: css('--strong'), muted: css('--muted'), accent: css('--accent'), accentInk: css('--bg') };
+    fx.mountAll(root, palette);
+  }
+  mountFx(document);
+  const clock = $('[data-scan-clock]');
+  if (clock) { let n = 1; setInterval(() => { n = n % 99 + 1; clock.textContent = `SCAN ${String(n).padStart(2, '0')} / ${new Date().toISOString().slice(11, 19)} UTC`; }, 1000); }
 
   // ── boot ──
   dataP.then(() => {

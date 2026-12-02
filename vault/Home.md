@@ -4,6 +4,8 @@ tags: [home]
 
 # Agent Stack
 
+<div class="scan" data-fx="dot-terrain" data-fx-seed="11" data-fx-params='{"horizon":0.3,"calmX":0.22,"calmY":0.72,"calm":0.85,"speed":0.06}'><div class="hud tl">FIG. 00 / AGENT STACK / FIELD SCAN</div><div class="hud tr">25 TOOLS / 7 SECTIONS</div><div class="scan-title"><span>Twenty-five tools, mapped.</span><span class="muted">One stack for every agent swarm.</span></div><div class="hud bl">CURATED BY CHAITANYA DHAMDHERE</div><div class="hud br" data-scan-clock>SCAN 01</div></div>
+
 A field guide to building agent swarms: how they work, the six layers every swarm needs, a second brain that AI keeps for you, and a six-Bot personal team. Explained and wired together by **Chaitanya Dhamdhere**.
 
 <div data-widget="overview"></div>

@@ -225,7 +225,7 @@
     async graph(el) {
       await dataP;
       el.innerHTML = `<div class="bp">
-          <div class="bp-ground" data-fx="dot-terrain" data-fx-seed="4" data-fx-params='{"horizon":0.55,"opacity":0.5,"calm":0,"speed":0.05,"spacing":16}'></div>
+          <div class="bp-ground" data-fx="dot-terrain" data-fx-seed="4" data-fx-params='{"horizon":0.58,"opacity":0.78,"calm":0,"speed":0.05,"spacing":14}'></div>
           <canvas class="graph-full" aria-label="3D graph of all notes and their links. Drag to orbit, scroll to zoom, click a node to open it."></canvas>
           <div class="hud tl">FIG. 01 / AGENT STACK / KNOWLEDGE GRAPH</div>
           <div class="hud tr" data-hud-stats></div>

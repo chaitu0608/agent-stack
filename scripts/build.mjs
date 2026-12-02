@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
-import { tools, layers, starterPack, myProjects, OWNER, AUTHOR } from '../data/tools.mjs';
+import { tools, layers, starterPack, myProjects, links, OWNER, AUTHOR } from '../data/tools.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const vault = path.join(root, 'vault');
@@ -94,14 +94,18 @@ for (const n of notes) {
 for (const n of notes) n.backlinks = notes.filter((o) => o !== n && o.links.has(n.title)).map((o) => o.title);
 
 // ── sidebar tree ──
-const order = ['', 'Swarm', 'Layers', 'Tools'];
+const order = ['', 'Swarm', 'Second Brain', 'Grok Bot Team', 'Layers', 'Tools'];
 const swarmOrder = ['What is an agent swarm', 'The six layers', 'Starter pack', 'Connections', 'Swarm architecture', 'Swarm strategies', 'Live activity', 'Safety rules'];
 const layerOrder = layers.map((l) => l.name);
+const brainOrder = ['Second brain overview', 'Set up your second brain', 'The three wiki bots', 'AGENTS.md template'];
+const grokOrder = ['Grok Bot team overview', 'Step 1 · Safety net', 'Step 2 · Team Builder', 'Chief', 'Researcher', 'Money Hunter', 'Ghostwriter', 'Market Watcher', 'Librarian', 'Shared team vault', 'Bot handoffs', 'Weekly schedule and cost', 'Your first 24 hours', 'Mistakes to avoid', 'Grok Bot links'];
 function tree(active) {
   const groups = order.map((folder) => {
     let items = notes.filter((n) => n.folder === folder);
     if (folder === '') items.sort((a, b) => (a.title === 'Home' ? -1 : b.title === 'Home' ? 1 : a.title.localeCompare(b.title)));
     if (folder === 'Swarm') items.sort((a, b) => swarmOrder.indexOf(a.title) - swarmOrder.indexOf(b.title));
+    if (folder === 'Second Brain') items.sort((a, b) => brainOrder.indexOf(a.title) - brainOrder.indexOf(b.title));
+    if (folder === 'Grok Bot Team') items.sort((a, b) => grokOrder.indexOf(a.title) - grokOrder.indexOf(b.title));
     if (folder === 'Layers') items.sort((a, b) => layerOrder.indexOf(a.title) - layerOrder.indexOf(b.title));
     if (folder === 'Tools') items.sort((a, b) => layerOrder.indexOf(layers.find((l) => l.id === toolByName[a.title].layer).name) - layerOrder.indexOf(layers.find((l) => l.id === toolByName[b.title].layer).name) || a.title.localeCompare(b.title));
     const li = items.map((n) => {
@@ -109,7 +113,7 @@ function tree(active) {
       return `<li><a href="${hrefOf(n)}" class="${n === active ? 'active' : ''}">${t ? `<i class="dot" data-layer="${t.layer}"></i>` : ''}${esc(n.title)}</a></li>`;
     }).join('');
     if (!folder) return `<ul class="tree-root">${li}</ul>`;
-    const open = active.folder === folder || folder !== 'Tools' ? ' open' : '';
+    const open = active.folder === folder || ['', 'Swarm', 'Layers'].includes(folder) ? ' open' : '';
     return `<details${open}><summary>${folder}</summary><ul>${li}</ul></details>`;
   });
   return groups.join('');
@@ -124,7 +128,7 @@ function page(n) {
   const props = t ? `<div class="props">
       <span><b>layer</b> ${layers.find((l) => l.id === t.layer).name}</span>
       <span><b>license</b> ${esc(t.license)}</span>
-      <span><b>official repo</b> <a href="https://github.com/${t.upstream}" target="_blank" rel="noopener">${t.upstream}</a></span>
+      <span><b>official</b> <a href="${t.url || `https://github.com/${t.upstream}`}" target="_blank" rel="noopener">${t.gist ? 'gist · ' + t.org : t.upstream}</a></span>
     </div>` : (n.meta.tags ? `<div class="props">${n.meta.tags.map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div>` : '');
   return `<!doctype html>
 <html lang="en">
@@ -137,6 +141,7 @@ function page(n) {
 <meta property="og:title" content="${esc(n.title === 'Home' ? 'Agent Stack' : n.title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta name="theme-color" content="#161616">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${css}</style>
 </head>
@@ -189,8 +194,8 @@ fs.copyFileSync(path.join(root, 'site', 'favicon.svg'), path.join(out, 'favicon.
 
 const data = {
   owner: OWNER, author: AUTHOR,
-  layers, starterPack, myProjects,
-  tools: tools.map(({ slug, upstream, name, org, layer, license, tagline, check, docs, starter }) => ({ slug, upstream, name, org, layer, license, tagline, check: check ? check.cmd : null, docs, starter: !!starter || starterPack.includes(slug), href: '/' + slugify(name) })),
+  layers, starterPack, myProjects, links,
+  tools: tools.map(({ slug, upstream, url, name, org, layer, license, short, tagline, check, docs, starter }) => ({ slug, upstream, url: url || `https://github.com/${upstream}`, name, org, layer, license, short, tagline, check: check ? check.cmd : null, docs, starter: !!starter || starterPack.includes(slug), href: '/' + slugify(name) })),
   notes: notes.map((n) => ({ title: n.title, href: hrefOf(n), folder: n.folder, layer: toolByName[n.title]?.layer || (n.folder === 'Layers' ? layers.find((l) => l.name === n.title)?.id : null), links: [...n.links] })),
 };
 fs.writeFileSync(path.join(out, 'data.json'), JSON.stringify(data));

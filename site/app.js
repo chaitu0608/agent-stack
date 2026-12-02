@@ -10,7 +10,7 @@
     return 'just now';
   };
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const LAYER_VARS = { brains: '--brains', memory: '--memory', eyes: '--eyes', faces: '--faces', hands: '--hands', guards: '--guards' };
+  const LAYER_VARS = { brains: '--brains', memory: '--memory', eyes: '--eyes', faces: '--faces', hands: '--hands', guards: '--guards', brain: '--brain' };
   const DOCTOR = 'http://127.0.0.1:7777/status';
 
   let DATA;
@@ -89,7 +89,7 @@
     if (!doc) return { cls: '', text: 'not checked' };
     const r = doc.tools?.[t.slug];
     if (!r) return { cls: '', text: 'n/a' };
-    if (r.library) return { cls: '', text: 'in-app library' };
+    if (r.library) return { cls: '', text: r.label || 'in-app library' };
     if (r.ok) return { cls: 'ok', text: r.version ? r.version.slice(0, 22) : 'working' };
     if (r.optional) return { cls: 'warn', text: 'optional' };
     return { cls: 'bad', text: 'missing' };
@@ -104,8 +104,8 @@
       const counts = Object.fromEntries(DATA.layers.map((l) => [l.id, DATA.tools.filter((t) => t.layer === l.id).length]));
       el.innerHTML = `<div class="stats">
         <div class="stat"><b>${DATA.tools.length}</b><span>tools explained</span></div>
-        <div class="stat"><b>6</b><span>swarm layers</span></div>
-        <div class="stat"><b>${DATA.tools.length + 1}</b><span>Claude Code skills</span></div>
+        <div class="stat"><b>${DATA.layers.filter((l) => !l.extra).length}</b><span>swarm layers</span></div>
+        <div class="stat"><b>${DATA.tools.length + 2}</b><span>Claude Code skills</span></div>
         <div class="stat"><b data-live-pass>–</b><span>shipped this week</span></div>
       </div>
       <div class="grid">${DATA.layers.map((l) => `<a class="card" href="/${l.name.toLowerCase()}"><h5><i class="dot" data-layer="${l.id}"></i>${l.name}<span style="margin-left:auto;color:var(--faint);font-weight:400">${counts[l.id]}</span></h5><p>${esc(l.blurb)}</p></a>`).join('')}</div>`;
@@ -174,10 +174,10 @@
           const x = a.tools[t.slug] || {};
           return `<tr><td>${toolLink(t)}</td>
             <td>${x.upstream ? st({ cls: Date.now() - new Date(x.upstream.pushed) < 7 * 864e5 ? 'ok' : '', text: ago(x.upstream.pushed) }) : '–'}</td>
-            <td><span class="status">${x.upstream ? x.upstream.issues.toLocaleString() : '–'}</span></td>
-            <td><span class="status">${x.upstream ? `★ ${Number(x.upstream.stars).toLocaleString()}` : '–'}</span></td>
+            <td><span class="status">${x.upstream?.issues != null ? x.upstream.issues.toLocaleString() : '–'}</span></td>
+            <td><span class="status">${x.upstream?.stars != null ? `★ ${Number(x.upstream.stars).toLocaleString()}` : '–'}</span></td>
             <td><span class="status">${x.upstream?.release ? esc(x.upstream.release) : '–'}</span></td></tr>`;
-        }).join('')}</tbody></table><p class="w-note">Cached for 15 minutes · fetched ${ago(a.generatedAt)}${a.limited ? ' · GitHub rate limit reached, some rows may be empty' : ''}</p>`;
+        }).join('')}</tbody></table><p class="w-note">Refreshed every 30 minutes · fetched ${ago(a.generatedAt)}${a.limited ? ' · GitHub rate limit reached, some rows may be empty' : ''}</p>`;
       } catch { el.innerHTML = '<p class="w-note">Live data is unavailable right now.</p>'; }
     },
 
@@ -188,8 +188,9 @@
       try {
         const d = await activity(t.slug);
         el.innerHTML = `
-          <h3>Recent work · <a href="https://github.com/${t.upstream}" target="_blank" rel="noopener">${esc(t.upstream)}</a></h3>
-          ${d.upstream ? `<div class="props" style="border:0;padding:0;margin:0 0 10px">
+          <h3>Recent work · <a href="${t.url}" target="_blank" rel="noopener">${esc(t.upstream.includes('/') && !d.gist ? t.upstream : t.org)}</a></h3>
+          ${d.gist ? `<p class="w-note">An idea file (gist), last updated ${ago(d.upstream?.pushed)}.</p>` : ''}
+          ${d.upstream && !d.gist ? `<div class="props" style="border:0;padding:0;margin:0 0 10px">
               <span><b>stars</b> ${Number(d.upstream.stars).toLocaleString()}</span><span><b>open issues</b> ${d.upstream.issues}</span>
               <span><b>last push</b> ${ago(d.upstream.pushed)}</span>${d.upstream.topics?.length ? `<span><b>topics</b> ${d.upstream.topics.slice(0, 5).map(esc).join(', ')}</span>` : ''}</div>` : ''}
           ${d.commits?.length ? `<ul class="commits">${d.commits.map((c) => `<li><code>${c.sha}</code><a href="${c.url}" target="_blank" rel="noopener">${esc(c.message)}</a><time style="margin-left:auto">${ago(c.date)}</time></li>`).join('')}</ul>` : ''}
@@ -208,15 +209,171 @@
       el.innerHTML = `<div class="grid">${DATA.tools.map((t) => `<a class="card" href="${t.href}"><h5><i class="dot" data-layer="${t.layer}"></i>${esc(t.name)}</h5><p>${esc(t.tagline)}</p><div class="meta"><span>${esc(t.org)}</span><span>${esc(t.license)}</span></div></a>`).join('')}</div>`;
     },
 
+    async glance(el) {
+      await dataP;
+      el.innerHTML = DATA.layers.map((l) => `<h3 class="glance-h"><i class="dot" data-layer="${l.id}"></i>${esc(l.name)}</h3>
+        <table class="glance"><tbody>${DATA.tools.filter((t) => t.layer === l.id).map((t) => `<tr>
+          <td><a href="${t.href}">${esc(t.name)}</a></td><td>${esc(t.short)}</td>
+          <td class="by">${esc(t.org)}</td></tr>`).join('')}</tbody></table>`).join('');
+    },
+
+    async links(el) {
+      await dataP;
+      el.innerHTML = `<div class="grid">${DATA.links.map((x) => `<a class="card" href="${x.href}" target="_blank" rel="noopener"><h5>${esc(x.label)}</h5><p>${esc(x.note)}</p></a>`).join('')}</div>`;
+    },
+
     async graph(el) {
       await dataP;
-      el.innerHTML = `<canvas class="graph-full" aria-label="Graph of all notes and their links"></canvas>
+      el.innerHTML = `<div class="bp">
+          <canvas class="graph-full" aria-label="3D graph of all notes and their links. Drag to orbit, scroll to zoom, click a node to open it."></canvas>
+          <div class="hud tl">FIG. 01 / AGENT STACK / KNOWLEDGE GRAPH</div>
+          <div class="hud tr" data-hud-stats></div>
+          <div class="hud bl">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK TO OPEN</div>
+          <div class="hud br" data-hud-angle></div>
+        </div>
         <div class="legend">${DATA.layers.map((l) => `<span><i class="dot" data-layer="${l.id}"></i>${l.name}</span>`).join('')}<span><i class="dot"></i>Guides</span></div>`;
-      graph($('canvas', el), DATA.notes, { labels: true });
+      graph3d($('.bp', el), DATA.notes);
     },
   };
 
-  // ── force graph ──
+  // ── 3D blueprint graph (full page) ──
+  function graph3d(wrap, notes) {
+    const canvas = $('canvas', wrap);
+    const ctx = canvas.getContext('2d');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const idx = new Map(notes.map((n, i) => [n.title, i]));
+    const edges = [];
+    notes.forEach((n, i) => n.links.forEach((l) => { const j = idx.get(l); if (j != null && j !== i && !edges.some(([a, b]) => (a === j && b === i))) edges.push([i, j]); }));
+    const N = notes.length;
+    // start on a Fibonacci sphere, then relax with a small 3D force layout
+    const P = notes.map((n, i) => {
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996;
+      return { n, x: Math.cos(th) * r * 220, y: y * 220, z: Math.sin(th) * r * 220, deg: 0, tag: '' };
+    });
+    edges.forEach(([a, b]) => { P[a].deg++; P[b].deg++; });
+    for (let it = 0; it < 260; it++) {
+      const F = P.map(() => [0, 0, 0]);
+      for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+        const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, dz = P[i].z - P[j].z;
+        const d2 = dx * dx + dy * dy + dz * dz + 1, f = 9000 / d2, d = Math.sqrt(d2);
+        F[i][0] += dx / d * f; F[i][1] += dy / d * f; F[i][2] += dz / d * f;
+        F[j][0] -= dx / d * f; F[j][1] -= dy / d * f; F[j][2] -= dz / d * f;
+      }
+      edges.forEach(([a, b]) => {
+        const dx = P[b].x - P[a].x, dy = P[b].y - P[a].y, dz = P[b].z - P[a].z, d = Math.hypot(dx, dy, dz) || 1, f = (d - 90) * 0.03;
+        F[a][0] += dx / d * f; F[a][1] += dy / d * f; F[a][2] += dz / d * f;
+        F[b][0] -= dx / d * f; F[b][1] -= dy / d * f; F[b][2] -= dz / d * f;
+      });
+      P.forEach((p, i) => { p.x += (F[i][0] - p.x * 0.01) * 0.5; p.y += (F[i][1] - p.y * 0.01) * 0.5; p.z += (F[i][2] - p.z * 0.01) * 0.5; });
+    }
+    // tags like the drawing labels: GDE-03, TOOL-11, LYR-02
+    const cnt = {};
+    P.forEach((p) => { const k = DATA.tools.some((t) => t.name === p.n.title) ? 'TOOL' : p.n.folder === 'Layers' ? 'LYR' : 'NOTE'; cnt[k] = (cnt[k] || 0) + 1; p.tag = `${k}-${String(cnt[k]).padStart(2, '0')}`; });
+    // faint point cloud for depth
+    const dust = Array.from({ length: 420 }, () => { const u = Math.random() * 2 - 1, t = Math.random() * 6.283, r = 260 + Math.random() * 120, s = Math.sqrt(1 - u * u); return { x: Math.cos(t) * s * r, y: u * r, z: Math.sin(t) * s * r }; });
+    const pulses = edges.map((_, i) => ({ e: i, t: Math.random(), v: 0.002 + Math.random() * 0.004 })).filter((_, i) => i % 3 === 0);
+
+    let W, H, dpr, yaw = 0.6, pitch = -0.35, zoom = 1, hover = null, drag = null, moved = false, last = 0;
+    const col = (n) => (n.layer ? css(LAYER_VARS[n.layer]) : css('--muted'));
+    const ink = css('--strong'), faint = css('--faint'), line = css('--line'), accent = css('--accent');
+    function size() { dpr = window.devicePixelRatio || 1; W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    function project(p) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = p.x * cy - p.z * sy, z1 = p.x * sy + p.z * cy;
+      const y2 = p.y * cp - z1 * sp, z2 = p.y * sp + z1 * cp;
+      const s = (620 / (620 + z2)) * zoom * Math.min(W, H) / 640;
+      return { X: W / 2 + x1 * s, Y: H / 2 + y2 * s, s, z: z2 };
+    }
+    function grid() {
+      ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
+      for (let x = (W / 2) % 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); ctx.stroke(); }
+      for (let y = (H / 2) % 40; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); ctx.stroke(); }
+      ctx.globalAlpha = 0.9; ctx.strokeStyle = faint;
+      ctx.beginPath(); ctx.moveTo(W / 2 - 10, H / 2); ctx.lineTo(W / 2 + 10, H / 2); ctx.moveTo(W / 2, H / 2 - 10); ctx.lineTo(W / 2, H / 2 + 10); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    function frame(ts) {
+      const dt = Math.min(50, ts - (last || ts)); last = ts;
+      if (!drag && !reduce) yaw += dt * 0.00008;
+      ctx.clearRect(0, 0, W, H); grid();
+      const Q = P.map(project);
+      // dust
+      ctx.fillStyle = faint;
+      dust.forEach((d) => { const q = project(d); ctx.globalAlpha = Math.max(0.08, Math.min(0.5, 0.45 - q.z / 900)); ctx.fillRect(q.X, q.Y, 1, 1); });
+      const near = hover != null ? new Set(edges.filter((e) => e.includes(hover)).flat()) : null;
+      // edges
+      ctx.lineWidth = 1;
+      edges.forEach(([a, b]) => {
+        const lit = near && (a === hover || b === hover);
+        ctx.strokeStyle = lit ? col(P[hover].n) : faint;
+        ctx.globalAlpha = lit ? 0.95 : near ? 0.08 : Math.max(0.12, 0.42 - (Q[a].z + Q[b].z) / 1400);
+        ctx.beginPath(); ctx.moveTo(Q[a].X, Q[a].Y); ctx.lineTo(Q[b].X, Q[b].Y); ctx.stroke();
+      });
+      // pulses travelling along links
+      if (!reduce) pulses.forEach((p) => {
+        p.t = (p.t + p.v * dt / 16) % 1; const [a, b] = edges[p.e];
+        if (near && !(a === hover || b === hover)) return;
+        ctx.globalAlpha = 0.9; ctx.fillStyle = accent;
+        ctx.fillRect(Q[a].X + (Q[b].X - Q[a].X) * p.t - 1, Q[a].Y + (Q[b].Y - Q[a].Y) * p.t - 1, 2, 2);
+      });
+      // nodes, far to near
+      const order = Q.map((q, i) => i).sort((i, j) => Q[j].z - Q[i].z);
+      order.forEach((i) => {
+        const p = P[i], q = Q[i], r = (2.2 + Math.sqrt(p.deg) * 1.15) * q.s;
+        const dim = near && !near.has(i);
+        ctx.globalAlpha = dim ? 0.18 : Math.max(0.35, Math.min(1, 0.95 - q.z / 700));
+        ctx.fillStyle = col(p.n);
+        if (p.tag.startsWith('TOOL')) ctx.fillRect(q.X - r, q.Y - r, r * 2, r * 2);
+        else { ctx.beginPath(); ctx.arc(q.X, q.Y, r, 0, 6.283); ctx.fill(); }
+        // label hubs and the front of the cloud
+        if (!dim && (i === hover || p.deg >= 7 || (q.z < -150 && p.deg >= 3))) {
+          ctx.font = '10px "JetBrains Mono", ui-monospace, Menlo, monospace';
+          ctx.fillStyle = i === hover ? ink : css('--muted');
+          ctx.globalAlpha = i === hover ? 1 : 0.75;
+          ctx.fillText(`${p.tag} · ${p.n.title.toUpperCase()}`, q.X + r + 6, q.Y + 3);
+        }
+      });
+      // hover callout with a leader line
+      if (hover != null) {
+        const q = Q[hover], p = P[hover], tx = Math.min(W - 230, q.X + 40), ty = Math.max(24, q.Y - 44);
+        ctx.globalAlpha = 1; ctx.strokeStyle = col(p.n);
+        ctx.beginPath(); ctx.moveTo(q.X, q.Y); ctx.lineTo(tx, ty + 8); ctx.lineTo(tx + 8, ty + 8); ctx.stroke();
+        const label = `${p.tag} · ${p.deg} LINKS`;
+        ctx.font = '10px "JetBrains Mono", ui-monospace, Menlo, monospace';
+        const w = Math.max(ctx.measureText(label).width, ctx.measureText(p.n.title.toUpperCase()).width) + 16;
+        ctx.fillStyle = css('--bg'); ctx.fillRect(tx + 8, ty - 6, w, 30); ctx.strokeRect(tx + 8.5, ty - 5.5, w, 30);
+        ctx.fillStyle = col(p.n); ctx.fillText(label, tx + 16, ty + 6);
+        ctx.fillStyle = ink; ctx.fillText(p.n.title.toUpperCase(), tx + 16, ty + 19);
+      }
+      ctx.globalAlpha = 1;
+      const deg = (v) => String(Math.round(((v * 180 / Math.PI) % 360 + 360) % 360)).padStart(3, '0');
+      $('[data-hud-angle]', wrap).textContent = `YAW ${deg(yaw)} / PITCH ${deg(-pitch)} / ZOOM ${zoom.toFixed(2)}`;
+      if (!reduce || drag) requestAnimationFrame(frame);
+    }
+    $('[data-hud-stats]', wrap).textContent = `NODES ${N} / LINKS ${edges.length}`;
+    const pick = (e) => {
+      const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      let best = null, bd = 14;
+      P.forEach((p, i) => { const q = project(p), d = Math.hypot(q.X - mx, q.Y - my); if (d < bd) { bd = d; best = i; } });
+      return best;
+    };
+    canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; moved = false; canvas.setPointerCapture(e.pointerId); if (reduce) requestAnimationFrame(frame); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (drag) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+        yaw += dx * 0.006; pitch = Math.max(-1.3, Math.min(1.3, pitch + dy * 0.006)); drag = { x: e.clientX, y: e.clientY };
+      }
+      const h = pick(e); if (h !== hover) { hover = h; canvas.style.cursor = h != null ? 'pointer' : 'grab'; if (reduce) requestAnimationFrame(frame); }
+    });
+    canvas.addEventListener('pointerup', (e) => { const h = pick(e); drag = null; if (!moved && h != null) location.href = P[h].n.href; });
+    canvas.addEventListener('pointerleave', () => { hover = null; });
+    canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.min(2.6, Math.max(0.5, zoom * Math.exp(-e.deltaY * 0.0012))); if (reduce) requestAnimationFrame(frame); }, { passive: false });
+    requestAnimationFrame(frame);
+  }
+
+  // ── force graph (local, 2D) ──
   function graph(canvas, notes, { labels = false, focus = null } = {}) {
     const dpr = window.devicePixelRatio || 1;
     const W = canvas.clientWidth, H = canvas.clientHeight;

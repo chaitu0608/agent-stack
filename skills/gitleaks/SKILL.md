@@ -9,7 +9,7 @@ Written by Chaitanya Dhamdhere for Agent Stack. Upstream: https://github.com/git
 
 ## When to use
 
-The leak guard. Agents commit a lot; Gitleaks blocks any commit that contains a key. Every mirror in this stack runs it in CI.
+The leak guard. Agents commit a lot; Gitleaks blocks any commit that contains a key.
 
 ## Install
 
@@ -31,7 +31,7 @@ gitleaks git --report-path gitleaks-report.json
 1. brew install gitleaks (or Docker/binary).
 2. Scan history once; rotate anything found.
 3. Add a pre-commit hook.
-4. Add the CI scan (see .github/workflows/secret-scan.yml in every mirror).
+4. Add a CI scan on every push.
 
 ## Rules
 

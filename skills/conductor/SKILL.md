@@ -14,13 +14,20 @@ Long-term project memory. Every agent in the swarm reads conductor/ first, so no
 ## Install
 
 ```bash
-gemini extensions install https://github.com/gemini-cli-extensions/conductor
+agy plugins install https://github.com/gemini-cli-extensions/conductor
 ```
 
 ## Minimal working example
 
 ```bash
-# inside your project, in Gemini CLI
+# Antigravity
+agy plugins install https://github.com/gemini-cli-extensions/conductor
+
+# or Claude Code
+/plugin marketplace add gemini-cli-extensions/conductor
+/plugin install conductor
+
+# then, inside your project
 /conductor:conductor-setup                  # write product, stack, workflow
 /conductor:conductor-new-track "Add dark mode toggle"
 /conductor:conductor-implement              # work the plan task by task
@@ -29,7 +36,7 @@ gemini extensions install https://github.com/gemini-cli-extensions/conductor
 
 ## Steps
 
-1. Install Gemini CLI, then the extension.
+1. Install the plugin in Antigravity (agy) or Claude Code (/plugin).
 2. Run setup once per repo and commit the conductor/ folder.
 3. Open a track per feature; review the spec and plan.
 4. Implement; progress is tracked in the plan file for the next agent.

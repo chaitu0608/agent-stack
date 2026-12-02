@@ -9,7 +9,7 @@ Written by Chaitanya Dhamdhere for Agent Stack. Upstream: https://github.com/gen
 
 ## When to use
 
-The orchestrator brain. Each swarm agent becomes a flow with tools; the Developer UI shows every step. My mirror is ai-flow-kit, with an 11-chapter guide.
+The orchestrator brain. Each swarm agent becomes a flow with tools; the Developer UI shows every step.
 
 ## Install
 

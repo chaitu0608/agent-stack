@@ -17,6 +17,7 @@ Curated by Chaitanya Dhamdhere. Site and doctor CLI: https://github.com/chaitu06
 | Faces | see and show | adk-web, a2a-inspector (debug), a2ui (agent-made UI) |
 | Hands | act | github-mcp-server, cloud-run-mcp, gcloud-mcp, workspace |
 | Guards | stay safe | promptfoo (tests), langfuse (traces), gvisor (sandbox), gitleaks (secrets) |
+| Second brain | an AI-kept wiki | llm-wiki (the idea), obsidian-agent-client, obsidian-skills, qmd, obsidian-clipper |
 
 Load the matching `agentstack-<tool>` skill for install and code.
 

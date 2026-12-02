@@ -1,9 +1,9 @@
 ---
 name: agentstack-js-genai
-description: Use Google Gen AI SDK (JS/TS) (The official TypeScript/JavaScript SDK for Gemini and Vertex AI.) when the task needs the brains layer of an agent swarm. Covers install, quick start and wiring.
+description: Use Google Gen AI SDK for JS (The official TypeScript/JavaScript SDK for Gemini and Vertex AI.) when the task needs the brains layer of an agent swarm. Covers install, quick start and wiring.
 ---
 
-# Google Gen AI SDK (JS/TS)
+# Google Gen AI SDK for JS
 
 Written by Chaitanya Dhamdhere for Agent Stack. Upstream: https://github.com/googleapis/js-genai (Apache-2.0).
 

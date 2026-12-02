@@ -5,7 +5,7 @@ description: Use Langfuse (Open-source tracing for every step, token and dollar 
 
 # Langfuse
 
-Written by Chaitanya Dhamdhere for Agent Stack. Upstream: https://github.com/langfuse/langfuse (MIT core (ee/ excluded)).
+Written by Chaitanya Dhamdhere for Agent Stack. Upstream: https://github.com/langfuse/langfuse (MIT core + commercial ee/).
 
 ## When to use
 
@@ -14,7 +14,7 @@ The flight recorder. Every agent call in the swarm is a span, so you can see whe
 ## Install
 
 ```bash
-git clone https://github.com/chaitu0608/langfuse && cd langfuse && docker compose up
+git clone https://github.com/langfuse/langfuse && cd langfuse && docker compose up
 ```
 
 ## Minimal working example

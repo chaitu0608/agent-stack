@@ -14,18 +14,22 @@ The output face. Agents return forms, cards, tables and charts that the user can
 ## Install
 
 ```bash
-git clone https://github.com/chaitu0608/A2UI && see samples/
+git clone https://github.com/google/A2UI  # then see samples/
 ```
 
 ## Minimal working example
 
 ```json
 {
-  "surfaceUpdate": {
+  "version": "1.0",
+  "updateComponents": {
+    "surfaceId": "main",
     "components": [
-      { "id": "root", "component": { "Column": { "children": ["title", "ok"] } } },
-      { "id": "title", "component": { "Text": { "text": "Deploy to production?" } } },
-      { "id": "ok", "component": { "Button": { "label": "Deploy", "action": "deploy" } } }
+      { "id": "root", "component": "Column", "children": ["title", "deploy"] },
+      { "id": "title", "component": "Text", "text": "Deploy to production?" },
+      { "id": "deploy", "component": "Button", "child": "deploy_label",
+        "action": { "event": { "name": "deploy" } } },
+      { "id": "deploy_label", "component": "Text", "text": "Deploy" }
     ]
   }
 }
@@ -34,7 +38,7 @@ git clone https://github.com/chaitu0608/A2UI && see samples/
 ## Steps
 
 1. Pick a renderer for your client (Lit/web, Angular, Flutter…).
-2. Give your agent the A2UI schema and component catalogue.
+2. Give your agent the A2UI v1.0 schema and component catalogue (specification/v1_0).
 3. Stream surface updates from the agent.
 4. Handle user actions back in the agent.
 

@@ -9,7 +9,7 @@ license: Apache-2.0
 
 AI file-type detection that knows what a file really is, even when the name lies.
 
-Layer: [[Eyes]] · Official repo: [google/magika](https://github.com/google/magika) by Google · Apache-2.0
+Layer: [[Eyes]] · Official: [google/magika](https://github.com/google/magika) by Google · Apache-2.0
 
 ## What it is
 

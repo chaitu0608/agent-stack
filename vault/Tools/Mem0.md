@@ -9,7 +9,7 @@ license: Apache-2.0
 
 A memory layer so agents remember users, decisions and past runs.
 
-Layer: [[Memory]] · Official repo: [mem0ai/mem0](https://github.com/mem0ai/mem0) by Mem0 · Apache-2.0
+Layer: [[Memory]] · Official: [mem0ai/mem0](https://github.com/mem0ai/mem0) by Mem0 · Apache-2.0
 
 ## What it is
 
@@ -33,15 +33,15 @@ from mem0 import Memory
 m = Memory()
 m.add([{"role": "user", "content": "I deploy everything on Vercel."}], user_id="chaitanya")
 
-hits = m.search("Where do I deploy?", user_id="chaitanya")
+hits = m.search("Where do I deploy?", filters={"user_id": "chaitanya"})
 print(hits)
 ```
 
 ## Wiring it in
 
-1. pip install mem0ai and set a model key (OpenAI by default, configurable to Gemini).
-2. Call add() with messages and a user_id / agent_id / run_id.
-3. Call search() before generating and inject hits into the prompt.
+1. pip install mem0ai (Python 3.10–3.13) and set OPENAI_API_KEY (the default model; configurable to Gemini).
+2. Call add() with messages and user_id / agent_id / run_id.
+3. Call search(query, filters={"user_id": ...}) before generating and inject hits into the prompt. Passing user_id directly to search() is rejected in current versions.
 4. Choose a vector store (Qdrant, pgvector, Chroma…) for production.
 
 ## Works with

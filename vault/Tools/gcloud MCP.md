@@ -9,7 +9,7 @@ license: Apache-2.0
 
 Agents drive Google Cloud through the gcloud CLI in plain language.
 
-Layer: [[Hands]] · Official repo: [googleapis/gcloud-mcp](https://github.com/googleapis/gcloud-mcp) by Google Cloud · Apache-2.0
+Layer: [[Hands]] · Official: [googleapis/gcloud-mcp](https://github.com/googleapis/gcloud-mcp) by Google Cloud · Apache-2.0
 
 ## What it is
 

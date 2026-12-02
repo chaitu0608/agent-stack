@@ -9,7 +9,7 @@ license: Apache-2.0
 
 Gmail, Docs, Sheets, Slides, Chat and Calendar for your agents, from the terminal.
 
-Layer: [[Hands]] · Official repo: [gemini-cli-extensions/workspace](https://github.com/gemini-cli-extensions/workspace) by Google (Gemini CLI extensions) · Apache-2.0
+Layer: [[Hands]] · Official: [gemini-cli-extensions/workspace](https://github.com/gemini-cli-extensions/workspace) by Google (Gemini CLI extensions) · Apache-2.0
 
 ## What it is
 

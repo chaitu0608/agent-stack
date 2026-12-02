@@ -9,7 +9,7 @@ license: MIT
 
 GitHub's official MCP server: code, issues, PRs and Actions for your agents.
 
-Layer: [[Hands]] · Official repo: [github/github-mcp-server](https://github.com/github/github-mcp-server) by GitHub · MIT
+Layer: [[Hands]] · Official: [github/github-mcp-server](https://github.com/github/github-mcp-server) by GitHub · MIT
 
 ## What it is
 

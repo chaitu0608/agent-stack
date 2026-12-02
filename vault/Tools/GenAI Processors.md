@@ -9,7 +9,7 @@ license: Apache-2.0
 
 Python library for async, parallel, streaming Gemini pipelines.
 
-Layer: [[Brains]] · Official repo: [google-gemini/genai-processors](https://github.com/google-gemini/genai-processors) by Google · Apache-2.0
+Layer: [[Brains]] · Official: [google-gemini/genai-processors](https://github.com/google-gemini/genai-processors) by Google · Apache-2.0
 
 ## What it is
 
@@ -28,20 +28,29 @@ pip install genai-processors
 ## Quick start
 
 ```python
-from genai_processors import content_api, processor
+import asyncio, os
+from genai_processors import content_api, processor, streams
 from genai_processors.core import genai_model
 
-model = genai_model.GenaiModel(api_key=API_KEY, model_name="gemini-flash-latest")
+@processor.part_processor_function
+async def add_context(part: content_api.ProcessorPart):
+    yield "Answer in one sentence. "
+    yield part
 
-# chain: preprocess -> model ; parallel branches with //
-pipeline = my_preprocessor + model
-async for part in pipeline(content_api.stream_content(["Summarise this"])):
-    print(part.text, end="")
+model = genai_model.GenaiModel(api_key=os.environ["GEMINI_API_KEY"],
+                               model_name="gemini-flash-latest")
+pipeline = add_context + model      # + chains, // runs in parallel
+
+async def main():
+    async for part in pipeline(streams.stream_content(["What is an agent swarm?"])):
+        print(part.text, end="")
+
+asyncio.run(main())
 ```
 
 ## Wiring it in
 
-1. pip install genai-processors and set an API key.
+1. pip install genai-processors (Python 3.10–3.13) and set GEMINI_API_KEY.
 2. Wrap each step as a Processor (or PartProcessor for per-part work).
 3. Compose with + and //.
 4. Feed a stream in and consume parts as they arrive.

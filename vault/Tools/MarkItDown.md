@@ -9,7 +9,7 @@ license: MIT
 
 Turns PDF, Word, Excel, PowerPoint, HTML, images and audio into clean Markdown.
 
-Layer: [[Eyes]] · Official repo: [microsoft/markitdown](https://github.com/microsoft/markitdown) by Microsoft · MIT
+Layer: [[Eyes]] · Official: [microsoft/markitdown](https://github.com/microsoft/markitdown) by Microsoft · MIT
 
 ## What it is
 

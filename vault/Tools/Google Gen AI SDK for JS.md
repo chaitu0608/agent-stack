@@ -9,7 +9,7 @@ license: Apache-2.0
 
 The official TypeScript/JavaScript SDK for Gemini and Vertex AI.
 
-Layer: [[Brains]] · Official repo: [googleapis/js-genai](https://github.com/googleapis/js-genai) by Google · Apache-2.0
+Layer: [[Brains]] · Official: [googleapis/js-genai](https://github.com/googleapis/js-genai) by Google · Apache-2.0
 
 ## What it is
 

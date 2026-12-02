@@ -9,7 +9,7 @@ license: Apache-2.0
 
 An application kernel: agent-written code runs isolated from your machine.
 
-Layer: [[Guards]] · Official repo: [google/gvisor](https://github.com/google/gvisor) by Google · Apache-2.0
+Layer: [[Guards]] · Official: [google/gvisor](https://github.com/google/gvisor) by Google · Apache-2.0
 
 ## What it is
 

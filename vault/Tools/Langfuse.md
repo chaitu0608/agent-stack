@@ -9,7 +9,7 @@ license: MIT core + commercial ee/
 
 Open-source tracing for every step, token and dollar of every run.
 
-Layer: [[Guards]] · Official repo: [langfuse/langfuse](https://github.com/langfuse/langfuse) by Langfuse (ClickHouse) · MIT core + commercial ee/
+Layer: [[Guards]] · Official: [langfuse/langfuse](https://github.com/langfuse/langfuse) by Langfuse (ClickHouse) · MIT core + commercial ee/
 
 ## What it is
 

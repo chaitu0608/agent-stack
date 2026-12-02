@@ -9,7 +9,7 @@ license: Apache-2.0
 
 Open-source crawler that turns any website into LLM-ready Markdown.
 
-Layer: [[Eyes]] · Official repo: [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) by Crawl4AI community · Apache-2.0
+Layer: [[Eyes]] · Official: [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) by Crawl4AI community · Apache-2.0
 
 ## What it is
 

@@ -9,7 +9,7 @@ license: Apache-2.0
 
 Open-source framework for AI apps and agents in TypeScript, Go and Python.
 
-Layer: [[Brains]] · Official repo: [genkit-ai/genkit](https://github.com/genkit-ai/genkit) by Google / Firebase · Apache-2.0
+Layer: [[Brains]] · Official: [genkit-ai/genkit](https://github.com/genkit-ai/genkit) by Google / Firebase · Apache-2.0
 
 ## What it is
 

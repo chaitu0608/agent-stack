@@ -9,7 +9,7 @@ license: Apache-2.0
 
 Lets agents deploy what they build straight to Cloud Run.
 
-Layer: [[Hands]] · Official repo: [GoogleCloudPlatform/cloud-run-mcp](https://github.com/GoogleCloudPlatform/cloud-run-mcp) by Google Cloud · Apache-2.0
+Layer: [[Hands]] · Official: [GoogleCloudPlatform/cloud-run-mcp](https://github.com/GoogleCloudPlatform/cloud-run-mcp) by Google Cloud · Apache-2.0
 
 ## What it is
 

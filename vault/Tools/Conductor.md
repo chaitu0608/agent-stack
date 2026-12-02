@@ -9,11 +9,11 @@ license: Apache-2.0
 
 Spec-driven development: project context lives in the repo, so every agent starts out knowing it.
 
-Layer: [[Memory]] · Official repo: [gemini-cli-extensions/conductor](https://github.com/gemini-cli-extensions/conductor) by Google (Gemini CLI extensions) · Apache-2.0
+Layer: [[Memory]] · Official: [gemini-cli-extensions/conductor](https://github.com/gemini-cli-extensions/conductor) by Google · Apache-2.0
 
 ## What it is
 
-A Gemini CLI extension that writes your product vision, tech stack, workflow and style guides into a conductor/ folder, then plans work as tracks (spec + plan) and implements them task by task, checking off progress in Markdown that every future agent reads.
+A plugin of agent skills for Antigravity, Claude Code and other coding agents. It writes your product vision, tech stack, workflow and style guides into a conductor/ folder, then plans work as tracks (spec + plan) and implements them task by task, checking off progress in Markdown that every future agent reads.
 
 ## Its job in the swarm
 
@@ -22,13 +22,20 @@ Long-term project memory. Every agent in the swarm reads conductor/ first, so no
 ## Install
 
 ```bash
-gemini extensions install https://github.com/gemini-cli-extensions/conductor
+agy plugins install https://github.com/gemini-cli-extensions/conductor
 ```
 
 ## Quick start
 
 ```bash
-# inside your project, in Gemini CLI
+# Antigravity
+agy plugins install https://github.com/gemini-cli-extensions/conductor
+
+# or Claude Code
+/plugin marketplace add gemini-cli-extensions/conductor
+/plugin install conductor
+
+# then, inside your project
 /conductor:conductor-setup                  # write product, stack, workflow
 /conductor:conductor-new-track "Add dark mode toggle"
 /conductor:conductor-implement              # work the plan task by task
@@ -37,7 +44,7 @@ gemini extensions install https://github.com/gemini-cli-extensions/conductor
 
 ## Wiring it in
 
-1. Install Gemini CLI, then the extension.
+1. Install the plugin in Antigravity (agy) or Claude Code (/plugin).
 2. Run setup once per repo and commit the conductor/ folder.
 3. Open a track per feature; review the spec and plan.
 4. Implement; progress is tracked in the plan file for the next agent.

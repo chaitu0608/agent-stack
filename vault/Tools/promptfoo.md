@@ -9,7 +9,7 @@ license: MIT
 
 Tests and red-teams your prompts and agents before your users do.
 
-Layer: [[Guards]] · Official repo: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) by Promptfoo · MIT
+Layer: [[Guards]] · Official: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) by Promptfoo · MIT
 
 ## What it is
 

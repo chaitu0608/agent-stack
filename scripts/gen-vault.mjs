@@ -24,7 +24,7 @@ license: ${t.license}
 
 ${t.tagline}
 
-Layer: [[${layer.name}]] · Official repo: [${t.upstream}](https://github.com/${t.upstream}) by ${t.org} · ${t.license}
+Layer: [[${layer.name}]] · Official: [${t.gist ? 'gist' : t.upstream}](${t.url || `https://github.com/${t.upstream}`}) by ${t.org} · ${t.license}
 
 ## What it is
 

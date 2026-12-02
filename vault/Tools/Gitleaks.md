@@ -9,7 +9,7 @@ license: MIT
 
 Catches API keys and secrets before they land in a commit.
 
-Layer: [[Guards]] · Official repo: [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) by Gitleaks · MIT
+Layer: [[Guards]] · Official: [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) by Gitleaks · MIT
 
 ## What it is
 

@@ -9,7 +9,7 @@ license: Apache-2.0
 
 Turns messy text into structured data and links every field to its exact source span.
 
-Layer: [[Memory]] · Official repo: [google/langextract](https://github.com/google/langextract) by Google · Apache-2.0
+Layer: [[Memory]] · Official: [google/langextract](https://github.com/google/langextract) by Google · Apache-2.0
 
 ## What it is
 

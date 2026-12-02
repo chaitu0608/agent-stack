@@ -9,7 +9,7 @@ license: Apache-2.0
 
 Inspect, debug and validate A2A agents in your browser.
 
-Layer: [[Faces]] · Official repo: [a2aproject/a2a-inspector](https://github.com/a2aproject/a2a-inspector) by A2A Project (Linux Foundation) · Apache-2.0
+Layer: [[Faces]] · Official: [a2aproject/a2a-inspector](https://github.com/a2aproject/a2a-inspector) by A2A Project (Linux Foundation) · Apache-2.0
 
 ## What it is
 

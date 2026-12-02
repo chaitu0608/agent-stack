@@ -94,11 +94,6 @@
     if (r.optional) return { cls: 'warn', text: 'optional' };
     return { cls: 'bad', text: 'missing' };
   }
-  const runStatus = (run) => {
-    if (!run) return { cls: '', text: 'no runs' };
-    if (run.status !== 'completed') return { cls: 'run', text: run.status.replace('_', ' ') };
-    return run.conclusion === 'success' ? { cls: 'ok', text: 'passing' } : { cls: 'bad', text: run.conclusion || 'failed' };
-  };
   const st = (s) => `<span class="status ${s.cls}">${esc(s.text)}</span>`;
   const toolLink = (t) => `<a href="${t.href}"><i class="dot" data-layer="${t.layer}" style="display:inline-block;margin-right:7px"></i>${esc(t.name)}</a>`;
 
@@ -108,14 +103,14 @@
       await dataP;
       const counts = Object.fromEntries(DATA.layers.map((l) => [l.id, DATA.tools.filter((t) => t.layer === l.id).length]));
       el.innerHTML = `<div class="stats">
-        <div class="stat"><b>${DATA.tools.length}</b><span>tools mirrored</span></div>
+        <div class="stat"><b>${DATA.tools.length}</b><span>tools explained</span></div>
         <div class="stat"><b>6</b><span>swarm layers</span></div>
         <div class="stat"><b>${DATA.tools.length + 1}</b><span>Claude Code skills</span></div>
-        <div class="stat"><b data-live-pass>–</b><span>mirrors passing CI</span></div>
+        <div class="stat"><b data-live-pass>–</b><span>shipped this week</span></div>
       </div>
       <div class="grid">${DATA.layers.map((l) => `<a class="card" href="/${l.name.toLowerCase()}"><h5><i class="dot" data-layer="${l.id}"></i>${l.name}<span style="margin-left:auto;color:var(--faint);font-weight:400">${counts[l.id]}</span></h5><p>${esc(l.blurb)}</p></a>`).join('')}</div>`;
       activity().then((a) => {
-        const pass = Object.values(a.tools).filter((x) => x.run?.conclusion === 'success').length;
+        const pass = Object.values(a.tools).filter((x) => x.upstream?.pushed && Date.now() - new Date(x.upstream.pushed) < 7 * 864e5).length;
         $('[data-live-pass]', el).textContent = `${pass}/${DATA.tools.length}`;
       }).catch(() => ($('[data-live-pass]', el).textContent = '—'));
     },
@@ -136,7 +131,7 @@
           <button class="btn" type="button" data-recheck>Check again</button>
           <span data-doc-state>Looking for the doctor on 127.0.0.1:7777…</span>
         </div>
-        <table class="row-table"><thead><tr><th>Tool</th><th>On this machine</th><th>Skill</th><th>Mirror CI</th><th>Upstream</th></tr></thead><tbody></tbody></table>
+        <table class="row-table"><thead><tr><th>Tool</th><th>On this machine</th><th>Skill</th><th>Latest release</th><th>Project activity</th></tr></thead><tbody></tbody></table>
         <div class="drop" data-drop>Or drop a <code>status.json</code> from <code>agent-stack doctor --json</code> here.</div>`;
       const tbody = $('tbody', el);
       let doc = null, act = null;
@@ -145,7 +140,7 @@
           const a = act?.tools?.[t.slug];
           const skill = doc ? (doc.tools?.[t.slug]?.skill ? { cls: 'ok', text: 'installed' } : { cls: 'warn', text: 'not installed' }) : { cls: '', text: '–' };
           return `<tr><td>${toolLink(t)}</td><td>${st(localStatus(doc, t))}</td><td>${st(skill)}</td>
-            <td>${act ? `<a href="https://github.com/${DATA.owner}/${t.repo}/actions" target="_blank" rel="noopener">${st(runStatus(a?.run))}</a>` : st({ cls: '', text: 'loading' })}</td>
+            <td><span class="status">${act ? esc(a?.upstream?.release || '–') : 'loading'}</span></td>
             <td><span class="status">${a?.upstream ? `★ ${Number(a.upstream.stars).toLocaleString()} · ${ago(a.upstream.pushed)}` : '–'}</span></td></tr>`;
         }).join('');
         const state = $('[data-doc-state]', el);
@@ -175,12 +170,12 @@
       el.innerHTML = '<p class="w-note">Loading live data from GitHub…</p>';
       try {
         const a = await activity();
-        el.innerHTML = `<table class="row-table"><thead><tr><th>Tool</th><th>Secret scan</th><th>Last run</th><th>Upstream activity</th><th>Release</th></tr></thead><tbody>${DATA.tools.map((t) => {
+        el.innerHTML = `<table class="row-table"><thead><tr><th>Tool</th><th>Last commit</th><th>Open issues</th><th>Stars</th><th>Latest release</th></tr></thead><tbody>${DATA.tools.map((t) => {
           const x = a.tools[t.slug] || {};
           return `<tr><td>${toolLink(t)}</td>
-            <td>${x.run ? `<a href="${x.run.url}" target="_blank" rel="noopener">${st(runStatus(x.run))}</a>` : st(runStatus(null))}</td>
-            <td><span class="status">${x.run ? ago(x.run.created) : '–'}</span></td>
-            <td><span class="status">${x.upstream ? `${ago(x.upstream.pushed)} · ${x.upstream.issues} open` : '–'}</span></td>
+            <td>${x.upstream ? st({ cls: Date.now() - new Date(x.upstream.pushed) < 7 * 864e5 ? 'ok' : '', text: ago(x.upstream.pushed) }) : '–'}</td>
+            <td><span class="status">${x.upstream ? x.upstream.issues.toLocaleString() : '–'}</span></td>
+            <td><span class="status">${x.upstream ? `★ ${Number(x.upstream.stars).toLocaleString()}` : '–'}</span></td>
             <td><span class="status">${x.upstream?.release ? esc(x.upstream.release) : '–'}</span></td></tr>`;
         }).join('')}</tbody></table><p class="w-note">Cached for 15 minutes · fetched ${ago(a.generatedAt)}${a.limited ? ' · GitHub rate limit reached, some rows may be empty' : ''}</p>`;
       } catch { el.innerHTML = '<p class="w-note">Live data is unavailable right now.</p>'; }
@@ -192,12 +187,8 @@
       el.innerHTML = '<p class="w-note">Loading live data from GitHub…</p>';
       try {
         const d = await activity(t.slug);
-        const runs = d.runs || [];
         el.innerHTML = `
-          <h3>Mirror CI · ${DATA.owner}/${t.repo}</h3>
-          ${runs.length ? `<ul class="commits">${runs.map((r) => `<li>${st(runStatus(r))}<a href="${r.url}" target="_blank" rel="noopener">${esc(r.title)}</a><time style="margin-left:auto">${ago(r.created)}</time></li>`).join('')}</ul>` : '<p class="w-note">No runs yet.</p>'}
-          ${d.jobs?.length ? d.jobs.map((j) => `<p class="w-note" style="margin:12px 0 0">Latest run · ${esc(j.name)} ${st(runStatus(j))}</p><ul class="steps">${j.steps.map((s) => `<li><span>${esc(s.name)}</span>${st(runStatus(s))}</li>`).join('')}</ul>`).join('') : ''}
-          <h3>Upstream · ${esc(t.upstream)}</h3>
+          <h3>Recent work · <a href="https://github.com/${t.upstream}" target="_blank" rel="noopener">${esc(t.upstream)}</a></h3>
           ${d.upstream ? `<div class="props" style="border:0;padding:0;margin:0 0 10px">
               <span><b>stars</b> ${Number(d.upstream.stars).toLocaleString()}</span><span><b>open issues</b> ${d.upstream.issues}</span>
               <span><b>last push</b> ${ago(d.upstream.pushed)}</span>${d.upstream.topics?.length ? `<span><b>topics</b> ${d.upstream.topics.slice(0, 5).map(esc).join(', ')}</span>` : ''}</div>` : ''}
@@ -212,9 +203,9 @@
       el.innerHTML = `<div class="grid">${DATA.myProjects.map((p) => `<a class="card" href="https://github.com/${DATA.owner}/${p.repo}" target="_blank" rel="noopener"><h5>${esc(p.name)}</h5><p>${esc(p.blurb)}</p><div class="meta">${DATA.owner}/${p.repo}</div></a>`).join('')}</div>`;
     },
 
-    async mirrors(el) {
+    async tools(el) {
       await dataP;
-      el.innerHTML = `<div class="grid">${DATA.tools.map((t) => `<a class="card" href="${t.href}"><h5><i class="dot" data-layer="${t.layer}"></i>${esc(t.name)}</h5><p>${esc(t.tagline)}</p><div class="meta"><span>${DATA.owner}/${t.repo}</span><span>${esc(t.license)}</span></div></a>`).join('')}</div>`;
+      el.innerHTML = `<div class="grid">${DATA.tools.map((t) => `<a class="card" href="${t.href}"><h5><i class="dot" data-layer="${t.layer}"></i>${esc(t.name)}</h5><p>${esc(t.tagline)}</p><div class="meta"><span>${esc(t.org)}</span><span>${esc(t.license)}</span></div></a>`).join('')}</div>`;
     },
 
     async graph(el) {

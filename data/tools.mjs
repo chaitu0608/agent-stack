@@ -566,12 +566,23 @@ qmd query "how do the bots hand off work?"     # hybrid + re-ranking
 export const links = [
   { label: 'GitHub', href: 'https://github.com/chaitu0608', note: '@chaitu0608' },
   { label: 'Agent Stack repo', href: 'https://github.com/chaitu0608/agent-stack', note: 'source of this site' },
+  { label: 'Workbench', href: 'https://github.com/chaitu0608/agent-stack-workbench', note: 'how to use and test every tool' },
   { label: 'This site', href: 'https://chaitanya-agent-stack.vercel.app', note: 'chaitanya-agent-stack.vercel.app' },
 ];
 
 export const starterPack = ['conductor', 'markitdown', 'promptfoo', 'genkit', 'gitleaks'];
 
 export const myProjects = [
+  {
+    repo: 'agent-stack-tools',
+    name: 'Agent Stack tools',
+    blurb: 'The scripts behind this stack: build credited copies of agent tools, test each one with its own suite, diff every copy against its upstream commit, and write the reports.',
+  },
+  {
+    repo: 'agent-stack-workbench',
+    name: 'Agent Stack workbench',
+    blurb: 'An index of every tool: how to clone, install, run and test it, with the exact commands and results from my end-to-end runs.',
+  },
   {
     repo: 'agent-stack',
     name: 'Agent Stack',

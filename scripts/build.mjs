@@ -94,7 +94,7 @@ for (const n of notes) {
 for (const n of notes) n.backlinks = notes.filter((o) => o !== n && o.links.has(n.title)).map((o) => o.title);
 
 // ── sidebar tree ──
-const order = ['', 'Swarm', 'Second Brain', 'Grok Bot Team', 'Layers', 'Tools'];
+const order = ['', 'Swarm', 'Second Brain', 'Grok Bot Team', 'Library', 'Layers', 'Tools'];
 const swarmOrder = ['What is an agent swarm', 'The six layers', 'Build your swarm', 'Starter pack', 'Connections', 'Swarm architecture', 'Swarm strategies', 'Live activity', 'Safety rules'];
 const layerOrder = layers.map((l) => l.name);
 const brainOrder = ['Second brain overview', 'Set up your second brain', 'The three wiki bots', 'AGENTS.md template'];

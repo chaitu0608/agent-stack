@@ -36,7 +36,7 @@ Six Bots, one vault, one master prompt, with nothing sent, paid or deleted witho
 - [[Live activity]] — what each project shipped recently.
 - [[Graph]] — every note and link.
 - [[My projects]] — what I built.
-- [[Safety rules]] · [[Using this vault in Obsidian]]
+- [[Library]] — projects I study, explained: [[Swarm Rebuild]] and more.- [[Safety rules]] · [[Using this vault in Obsidian]]
 
 ## My links
 

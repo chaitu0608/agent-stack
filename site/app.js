@@ -266,6 +266,12 @@
       });
       P.forEach((p, i) => { p.x += (F[i][0] - p.x * 0.01) * 0.5; p.y += (F[i][1] - p.y * 0.01) * 0.5; p.z += (F[i][2] - p.z * 0.01) * 0.5; });
     }
+    // centre the cloud and scale it to a fixed radius
+    { const c = ['x', 'y', 'z'].map((k) => P.reduce((s, p) => s + p[k], 0) / N);
+      P.forEach((p) => { p.x -= c[0]; p.y -= c[1]; p.z -= c[2]; });
+      const R = Math.max(...P.map((p) => Math.hypot(p.x, p.y, p.z))) || 1;
+      P.forEach((p) => { p.x *= 230 / R; p.y *= 230 / R; p.z *= 230 / R; }); }
+    const hubs = new Set(P.map((p, i) => [p.deg, i]).sort((a, b) => b[0] - a[0]).slice(0, 7).map(([, i]) => i));
     // tags like the drawing labels: GDE-03, TOOL-11, LYR-02
     const cnt = {};
     P.forEach((p) => { const k = DATA.tools.some((t) => t.name === p.n.title) ? 'TOOL' : p.n.folder === 'Layers' ? 'LYR' : 'NOTE'; cnt[k] = (cnt[k] || 0) + 1; p.tag = `${k}-${String(cnt[k]).padStart(2, '0')}`; });
@@ -327,7 +333,7 @@
         if (p.tag.startsWith('TOOL')) ctx.fillRect(q.X - r, q.Y - r, r * 2, r * 2);
         else { ctx.beginPath(); ctx.arc(q.X, q.Y, r, 0, 6.283); ctx.fill(); }
         // label hubs and the front of the cloud
-        if (!dim && (i === hover || p.deg >= 7 || (q.z < -150 && p.deg >= 3))) {
+        if (!dim && (i === hover || (hover == null && hubs.has(i)) || (near && near.has(i)))) {
           ctx.font = '10px "JetBrains Mono", ui-monospace, Menlo, monospace';
           ctx.fillStyle = i === hover ? ink : css('--muted');
           ctx.globalAlpha = i === hover ? 1 : 0.75;

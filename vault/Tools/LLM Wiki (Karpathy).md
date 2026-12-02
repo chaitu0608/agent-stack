@@ -36,6 +36,11 @@ vault/
   AGENTS.md   # the schema: structure, conventions, ingest/query/lint steps
 ```
 
+## Tested
+
+> [!success] Checked
+> This repository is a single idea file (no code). The check confirms the file is present and complete, with all 8 of its sections. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Create raw/ and wiki/ in an Obsidian vault.

@@ -70,7 +70,7 @@ export const researcher = ai.defineFlow(
     tagline: 'Python library for async, parallel, streaming Gemini pipelines.',
     what: 'Everything is a Processor: an async function from a stream of content parts to a stream of parts. Processors compose with + (chain) and // (parallel), so you build real-time pipelines — live audio agents, research loops, multi-step generation — that stream end to end.',
     role: 'The pipeline brain. Use it when a swarm step must run sub-tasks in parallel or stream partial results between agents with low latency.',
-    install: 'pip install genai-processors',
+    install: "pip install genai-processors 'mcp<2'   # mcp 2.x breaks its MCP tools",
     lang: 'python',
     quickstart: `import asyncio, os
 from genai_processors import content_api, processor, streams

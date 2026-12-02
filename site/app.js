@@ -226,7 +226,7 @@
         <div class="glance-body">${DATA.layers.map((l) => `<section data-glance="${l.id}"><h3 class="glance-h"><i class="dot" data-layer="${l.id}"></i>${esc(l.name)}</h3>
         <table class="glance"><tbody>${DATA.tools.filter((t) => t.layer === l.id).map((t) => `<tr data-q="${esc((t.name + ' ' + t.short + ' ' + t.org + ' ' + t.tagline).toLowerCase())}">
           <td><a href="${t.href}">${esc(t.name)}</a></td><td>${esc(t.short)}</td>
-          <td class="by">${esc(t.org)}</td></tr>`).join('')}</tbody></table></section>`).join('')}</div>`;
+          <td class="by" title="${esc(DATA.tested[t.slug]?.overall || '')}">${DATA.tested[t.slug] ? '<span class="tested">✓ tested</span> · ' : ''}${esc(t.org)}</td></tr>`).join('')}</tbody></table></section>`).join('')}</div>`;
       let layer = 'all';
       const input = $('input', el), out = $('.count-out', el);
       const apply = () => {

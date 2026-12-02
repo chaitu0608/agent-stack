@@ -34,6 +34,11 @@ Install "Obsidian Web Clipper" from the Chrome Web Store, Firefox Add-ons or the
 # Then click the clipper on any article → Add to Obsidian
 ```
 
+## Tested
+
+> [!success] Build and all 225 tests passed
+> `npm ci`, `npm test` and the Chrome build pass: 225 tests in 18 files. One template test assumes the US Pacific time zone; on a machine in another zone it fails on the timestamp's offset only (same moment), so the suite was run with `TZ=America/Los_Angeles`. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install the extension for your browser.

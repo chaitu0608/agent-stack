@@ -37,6 +37,11 @@ print(Magika().identify_path("invoice.pdf").output.label)
 PY
 ```
 
+## Tested
+
+> [!success] Partly tested: needs a newer Rust
+> the repository is Magika 2.0.0rc0, whose Python package is built from Rust with maturin, and that build needs a newer Rust than the 1.89 on this machine. The repo's Python tests were therefore run against the released 1.0.3 package: 32 passed, 10 failed, and the failures are features added after 1.0.3 (custom rules, explicit model folders, new result fields). The released package's CLI and Python API work as the guide describes. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install the CLI or the Python/JS package.

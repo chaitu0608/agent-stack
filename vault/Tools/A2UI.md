@@ -43,6 +43,11 @@ git clone https://github.com/google/A2UI  # then see samples/
 }
 ```
 
+## Tested
+
+> [!success] All 200 spec tests passed
+> The repository's own v1.0 specification test runner validated every schema test case: 200 passed, 0 failed. (It runs through `yarn ajv`; here `ajv-cli` 5 was used directly with the same arguments.) Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Pick a renderer for your client (Lit/web, Angular, Flutter…).

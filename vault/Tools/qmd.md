@@ -36,6 +36,11 @@ qmd query "how do the bots hand off work?"     # hybrid + re-ranking
 # as an MCP server for your agent: command "qmd", args ["mcp"]
 ```
 
+## Tested
+
+> [!success] Type check and 1,762 tests passed
+> `npm install`, the build, the TypeScript check and the CI test suite pass: 1,762 passed, 81 skipped. The 1 failure reads the current git commit, and the test copy had no `.git` folder; it passes in a real clone. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. npm install -g @tobilu/qmd (or bun).

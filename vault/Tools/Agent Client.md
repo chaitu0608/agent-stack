@@ -36,6 +36,11 @@ npm install -g @anthropic-ai/claude-code && claude
 @index.md ingest raw/new-article.md following AGENTS.md
 ```
 
+## Tested
+
+> [!success] Build and 267 tests passed
+> `npm ci`, the plugin build and `npm test` pass: 267 tests in 14 files, 0 failures. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install and authenticate an agent (Claude Code, Codex, Gemini CLI…).

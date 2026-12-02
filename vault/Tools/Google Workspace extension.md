@@ -33,6 +33,11 @@ gemini
 > summarise my unread mail from today and draft replies (don't send)
 ```
 
+## Tested
+
+> [!success] Build and 619 tests passed
+> `npm ci`, `npm run build` and `npm test` pass: 619 tests in 29 suites, 0 failures. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install Gemini CLI and the extension.

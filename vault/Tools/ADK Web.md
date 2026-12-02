@@ -33,6 +33,11 @@ adk create my_agent       # scaffold an agent
 adk web                   # opens the developer UI
 ```
 
+## Tested
+
+> [!success] Build and 807 tests passed
+> `npm ci`, the production Angular build and the full Karma test suite in headless Chrome all pass: 807 of 844 tests executed, 37 skipped by the project itself, 0 failures. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. pip install google-adk.

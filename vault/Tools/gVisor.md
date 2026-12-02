@@ -34,6 +34,11 @@ docker run --rm --runtime=runsc python:3.12 \
   python -c "print('hello from the sandbox')"
 ```
 
+## Tested
+
+> [!success] Partly tested: Linux and Bazel needed
+> gVisor is a Linux sandbox built with Bazel. On macOS, the portable Go packages were tested: `bitmap`, `atomicbitops`, `sync` and `log` pass. `buffer`, `sync/atomicptrmap` and `sync/seqatomic` depend on code that Bazel generates at build time, so they cannot build with plain `go test` on master. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install runsc on a Linux host.

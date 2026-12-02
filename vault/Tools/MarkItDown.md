@@ -37,6 +37,11 @@ print(MarkItDown().convert("deck.pptx").text_content[:500])
 PY
 ```
 
+## Tested
+
+> [!success] 1,255 tests passed
+> The test suite ran 1,256 tests: 1,255 passed, 16 skipped. The 1 failure is speech transcription, which calls an online speech-recognition service. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. pip install 'markitdown[all]'.

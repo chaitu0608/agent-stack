@@ -37,6 +37,11 @@ def plan(task: str) -> str:
 plan("Write release notes")   # set LANGFUSE_PUBLIC_KEY / SECRET_KEY / HOST
 ```
 
+## Tested
+
+> [!success] Installs; runs from official images
+> Dependencies install with the pinned pnpm 12.23. Langfuse runs from its official prebuilt Docker images via docker compose. Building from source needs the full official repository, including its commercially licensed ee/ folders. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Run Langfuse (docker compose up) or create a cloud project.

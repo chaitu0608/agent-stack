@@ -39,6 +39,11 @@ const res = await ai.models.generateContent({
 console.log(res.text);
 ```
 
+## Tested
+
+> [!success] Build and 935 tests passed
+> `npm ci`, `npm run build` and `npm run unit-test` pass: 935 specs, 0 failures. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Create an API key in Google AI Studio and export GEMINI_API_KEY.

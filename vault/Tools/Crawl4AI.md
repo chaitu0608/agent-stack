@@ -39,6 +39,11 @@ async def main():
 asyncio.run(main())
 ```
 
+## Tested
+
+> [!success] Install and a real crawl passed
+> The package installed, `crawl4ai-setup` installed its browser, and a real crawl of example.com succeeded in about one second, returning clean Markdown of the page. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. pip install crawl4ai, then run crawl4ai-setup (installs the browser).

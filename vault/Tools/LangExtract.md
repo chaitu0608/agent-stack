@@ -42,6 +42,11 @@ result = lx.extract(
 lx.io.save_annotated_documents([result], output_name="out.jsonl")
 ```
 
+## Tested
+
+> [!success] 1,062 tests passed, 10 need external services
+> The test suite ran 1,072 tests: 1,062 passed, 19 skipped. The 10 failures all need things outside this repository: 3 call a local Ollama server (not running here) and 7 build and install generated provider packages with pip, which needs network package builds. `tests/pr_security_check_test.py` was left out because it reads a GitHub workflow file that is not part of the repository. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. pip install langextract and set LANGEXTRACT_API_KEY (Gemini key).

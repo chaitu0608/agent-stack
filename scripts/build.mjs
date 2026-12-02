@@ -196,6 +196,7 @@ fs.cpSync(path.join(root, 'site', 'fx'), path.join(out, 'fx'), { recursive: true
 const data = {
   owner: OWNER, author: AUTHOR,
   layers, starterPack, myProjects, links,
+  tested: JSON.parse(fs.readFileSync(path.join(root, 'data', 'tested.json'), 'utf8')),
   installs: Object.fromEntries(tools.map((t) => [t.slug, /^(#|Obsidian|Install )/.test(t.install) ? `# ${t.name}: ${t.install.replace(/^#\s*/, '')}` : t.install])),
   tools: tools.map(({ slug, upstream, url, name, org, layer, license, short, tagline, check, docs, starter }) => ({ slug, upstream, url: url || `https://github.com/${upstream}`, name, org, layer, license, short, tagline, check: check ? check.cmd : null, docs, starter: !!starter || starterPack.includes(slug), href: '/' + slugify(name) })),
   notes: notes.map((n) => ({ title: n.title, href: hrefOf(n), folder: n.folder, layer: toolByName[n.title]?.layer || (n.folder === 'Layers' ? layers.find((l) => l.name === n.title)?.id : null), links: [...n.links] })),

@@ -41,6 +41,11 @@ tests:
 # run: npx promptfoo@latest eval && npx promptfoo@latest view
 ```
 
+## Tested
+
+> [!success] 2,356 tests passed (assertions suite)
+> `npm ci` and the assertions test suite pass: 70 test files, 2,356 tests, 0 failures. Assertions are what promptfoo evals are built on (contains, JSON, LLM rubric and the rest). Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. npx promptfoo@latest init in your project.

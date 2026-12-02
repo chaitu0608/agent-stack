@@ -38,6 +38,11 @@ agy plugin install https://github.com/obsidianmd/obsidian-skills
 # Grok Bot: open "Obsidian for Grok Bot" and choose Add to Grok Bot
 ```
 
+## Tested
+
+> [!success] All checks passed
+> This repo is agent skills and plugin manifests. All 4 manifests (Claude, Cursor, Agents) parse, and all 7 skills have valid frontmatter, matching names and real instructions. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install the plugin for your agent.

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tools, layers, OWNER, AUTHOR, starterPack } from '../data/tools.mjs';
+const tested = JSON.parse(fs.readFileSync(new URL('../data/tested.json', import.meta.url), 'utf8'));
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'vault', 'Tools');
@@ -46,7 +47,7 @@ ${t.install}
 ${t.quickstart}
 \`\`\`
 
-## Wiring it in
+${tested[t.slug] ? `## Tested\n\n> [!success] ${tested[t.slug].overall}\n> ${tested[t.slug].summary} Tested on macOS (Apple Silicon), ${tested[t.slug].date}.\n\n` : ''}## Wiring it in
 
 ${t.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 

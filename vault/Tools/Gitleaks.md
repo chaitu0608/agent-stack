@@ -34,6 +34,11 @@ gitleaks git --report-path gitleaks-report.json
 # pre-commit: add the gitleaks hook to .pre-commit-config.yaml
 ```
 
+## Tested
+
+> [!success] All tests passed
+> The full Go test suite (`go test ./...`) passes: config, detect, codec, report, sources and the rule generator utilities. The rule generator was also run separately: with the sample keys replaced by generated values every rule still validates, and the generated `config/gitleaks.toml` matches the shipped one line for line. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. brew install gitleaks (or Docker/binary).

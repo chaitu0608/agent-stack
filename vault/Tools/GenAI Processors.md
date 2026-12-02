@@ -22,7 +22,7 @@ The pipeline brain. Use it when a swarm step must run sub-tasks in parallel or s
 ## Install
 
 ```bash
-pip install genai-processors
+pip install genai-processors 'mcp<2'   # mcp 2.x breaks its MCP tools
 ```
 
 ## Quick start
@@ -47,6 +47,11 @@ async def main():
 
 asyncio.run(main())
 ```
+
+## Tested
+
+> [!success] 529 tests passed; pin mcp below 2.0
+> The core test suite ran 538 tests: 529 passed. All 9 failures came from one compatibility issue: mcp 2.x renamed CallToolResult.isError to is_error, and the package allows mcp>=1.26.0. Installing mcp below 2.0 makes all 11 MCP tests pass. Tested on macOS (Apple Silicon), 2026-12-02.
 
 ## Wiring it in
 

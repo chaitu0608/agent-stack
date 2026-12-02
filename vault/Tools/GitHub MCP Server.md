@@ -41,6 +41,11 @@ docker pull ghcr.io/github/github-mcp-server
 }
 ```
 
+## Tested
+
+> [!success] All tests passed
+> `go test ./...` passes: all 22 Go test packages report ok, including tool validation, tool discovery and the skills catalog. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Create a fine-grained token with only the repos and scopes the agent needs.

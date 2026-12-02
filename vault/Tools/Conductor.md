@@ -42,6 +42,11 @@ agy plugins install https://github.com/gemini-cli-extensions/conductor
 /conductor:conductor-status
 ```
 
+## Tested
+
+> [!success] All checks passed
+> Conductor is a set of agent skills, not compiled code, so the test is structural: both plugin manifests parse, and all 6 skills have valid frontmatter, a name matching their folder (as the Agent Skills spec requires) and real instructions. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install the plugin in Antigravity (agy) or Claude Code (/plugin).

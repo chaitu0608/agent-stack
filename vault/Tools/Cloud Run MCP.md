@@ -35,6 +35,11 @@ gemini extensions install https://github.com/GoogleCloudPlatform/cloud-run-mcp
 }
 ```
 
+## Tested
+
+> [!success] All tests passed
+> `npm ci` and `npm test` pass; the suite finishes with its coverage report (tools, middleware, utilities). Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install gcloud and run gcloud auth application-default login.

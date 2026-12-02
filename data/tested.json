@@ -1,0 +1,127 @@
+{
+ "genkit": {
+  "overall": "Go and Python SDKs passed (3,043 Python tests)",
+  "summary": "The Go SDK test suites for core, ai and genkit pass (11 packages ok). The Python SDK test suite for the core genkit package passes: 3,043 passed, 15 skipped, 0 failed.",
+  "date": "2026-12-02"
+ },
+ "js-genai": {
+  "overall": "Build and 935 tests passed",
+  "summary": "`npm ci`, `npm run build` and `npm run unit-test` pass: 935 specs, 0 failures.",
+  "date": "2026-12-02"
+ },
+ "genai-processors": {
+  "overall": "529 tests passed; pin mcp below 2.0",
+  "summary": "The core test suite ran 538 tests: 529 passed. All 9 failures came from one compatibility issue: mcp 2.x renamed CallToolResult.isError to is_error, and the package allows mcp>=1.26.0. Installing mcp below 2.0 makes all 11 MCP tests pass.",
+  "date": "2026-12-02"
+ },
+ "conductor": {
+  "overall": "All checks passed",
+  "summary": "Conductor is a set of agent skills, not compiled code, so the test is structural: both plugin manifests parse, and all 6 skills have valid frontmatter, a name matching their folder (as the Agent Skills spec requires) and real instructions.",
+  "date": "2026-12-02"
+ },
+ "mem0": {
+  "overall": "897 tests passed, 2 need an optional extra",
+  "summary": "The test suite ran 899 tests outside the provider-specific folders: 897 passed, 22 skipped. The 2 failures are reranker fallback tests that need the optional sentence-transformers / Hugging Face extras.",
+  "date": "2026-12-02"
+ },
+ "langextract": {
+  "overall": "1,062 tests passed, 10 need external services",
+  "summary": "The test suite ran 1,072 tests: 1,062 passed, 19 skipped. The 10 failures all need things outside this repository: 3 call a local Ollama server (not running here) and 7 build and install generated provider packages with pip, which needs network package builds. `tests/pr_security_check_test.py` was left out because it reads a GitHub workflow file that is not part of the repository.",
+  "date": "2026-12-02"
+ },
+ "markitdown": {
+  "overall": "1,255 tests passed",
+  "summary": "The test suite ran 1,256 tests: 1,255 passed, 16 skipped. The 1 failure is speech transcription, which calls an online speech-recognition service.",
+  "date": "2026-12-02"
+ },
+ "crawl4ai": {
+  "overall": "Install and a real crawl passed",
+  "summary": "The package installed, `crawl4ai-setup` installed its browser, and a real crawl of example.com succeeded in about one second, returning clean Markdown of the page.",
+  "date": "2026-12-02"
+ },
+ "magika": {
+  "overall": "Partly tested: needs a newer Rust",
+  "summary": "the repository is Magika 2.0.0rc0, whose Python package is built from Rust with maturin, and that build needs a newer Rust than the 1.89 on this machine. The repo's Python tests were therefore run against the released 1.0.3 package: 32 passed, 10 failed, and the failures are features added after 1.0.3 (custom rules, explicit model folders, new result fields). The released package's CLI and Python API work as the guide describes.",
+  "date": "2026-12-02"
+ },
+ "a2ui": {
+  "overall": "All 200 spec tests passed",
+  "summary": "The repository's own v1.0 specification test runner validated every schema test case: 200 passed, 0 failed. (It runs through `yarn ajv`; here `ajv-cli` 5 was used directly with the same arguments.)",
+  "date": "2026-12-02"
+ },
+ "adk-web": {
+  "overall": "Build and 807 tests passed",
+  "summary": "`npm ci`, the production Angular build and the full Karma test suite in headless Chrome all pass: 807 of 844 tests executed, 37 skipped by the project itself, 0 failures.",
+  "date": "2026-12-02"
+ },
+ "a2a-inspector": {
+  "overall": "All tests passed",
+  "summary": "`go build ./...` and `go test ./...` pass: all 10 Go test packages (validate, trust, traffic, server and the rest) report ok.",
+  "date": "2026-12-02"
+ },
+ "github-mcp-server": {
+  "overall": "All tests passed",
+  "summary": "`go test ./...` passes: all 22 Go test packages report ok, including tool validation, tool discovery and the skills catalog.",
+  "date": "2026-12-02"
+ },
+ "cloud-run-mcp": {
+  "overall": "All tests passed",
+  "summary": "`npm ci` and `npm test` pass; the suite finishes with its coverage report (tools, middleware, utilities).",
+  "date": "2026-12-02"
+ },
+ "gcloud-mcp": {
+  "overall": "Build, tests and lint passed",
+  "summary": "`npm ci`, `npm run build` and `npm test` pass, and the post-test lint (Prettier and ESLint with zero warnings allowed) is clean.",
+  "date": "2026-12-02"
+ },
+ "workspace": {
+  "overall": "Build and 619 tests passed",
+  "summary": "`npm ci`, `npm run build` and `npm test` pass: 619 tests in 29 suites, 0 failures.",
+  "date": "2026-12-02"
+ },
+ "gvisor": {
+  "overall": "Partly tested: Linux and Bazel needed",
+  "summary": "gVisor is a Linux sandbox built with Bazel. On macOS, the portable Go packages were tested: `bitmap`, `atomicbitops`, `sync` and `log` pass. `buffer`, `sync/atomicptrmap` and `sync/seqatomic` depend on code that Bazel generates at build time, so they cannot build with plain `go test` on master.",
+  "date": "2026-12-02"
+ },
+ "langfuse": {
+  "overall": "Installs; runs from official images",
+  "summary": "Dependencies install with the pinned pnpm 12.23. Langfuse runs from its official prebuilt Docker images via docker compose. Building from source needs the full official repository, including its commercially licensed ee/ folders.",
+  "date": "2026-12-02"
+ },
+ "gitleaks": {
+  "overall": "All tests passed",
+  "summary": "The full Go test suite (`go test ./...`) passes: config, detect, codec, report, sources and the rule generator utilities. The rule generator was also run separately: with the sample keys replaced by generated values every rule still validates, and the generated `config/gitleaks.toml` matches the shipped one line for line.",
+  "date": "2026-12-02"
+ },
+ "promptfoo": {
+  "overall": "2,356 tests passed (assertions suite)",
+  "summary": "`npm ci` and the assertions test suite pass: 70 test files, 2,356 tests, 0 failures. Assertions are what promptfoo evals are built on (contains, JSON, LLM rubric and the rest).",
+  "date": "2026-12-02"
+ },
+ "llm-wiki": {
+  "overall": "Checked",
+  "summary": "This repository is a single idea file (no code). The check confirms the file is present and complete, with all 8 of its sections.",
+  "date": "2026-12-02"
+ },
+ "obsidian-agent-client": {
+  "overall": "Build and 267 tests passed",
+  "summary": "`npm ci`, the plugin build and `npm test` pass: 267 tests in 14 files, 0 failures.",
+  "date": "2026-12-02"
+ },
+ "obsidian-skills": {
+  "overall": "All checks passed",
+  "summary": "This repo is agent skills and plugin manifests. All 4 manifests (Claude, Cursor, Agents) parse, and all 7 skills have valid frontmatter, matching names and real instructions.",
+  "date": "2026-12-02"
+ },
+ "qmd": {
+  "overall": "Type check and 1,762 tests passed",
+  "summary": "`npm install`, the build, the TypeScript check and the CI test suite pass: 1,762 passed, 81 skipped. The 1 failure reads the current git commit, and the test copy had no `.git` folder; it passes in a real clone.",
+  "date": "2026-12-02"
+ },
+ "obsidian-clipper": {
+  "overall": "Build and all 225 tests passed",
+  "summary": "`npm ci`, `npm test` and the Chrome build pass: 225 tests in 18 files. One template test assumes the US Pacific time zone; on a machine in another zone it fails on the timestamp's offset only (same moment), so the suite was run with `TZ=America/Los_Angeles`.",
+  "date": "2026-12-02"
+ }
+}

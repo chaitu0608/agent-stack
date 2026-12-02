@@ -235,3 +235,6 @@ li.check-item > .tick { position: absolute; left: 0; top: 4px; }
 .chain .stage { border: 1px solid var(--line); border-radius: 2px; padding: 14px 16px; min-height: 180px; background: var(--panel); margin-bottom: 10px; }
 .hud-line { font: 11px var(--mono); letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
 @media (max-width: 820px) { .heat { grid-template-columns: 30px repeat(24, 1fr); gap: 1px; } .picks li { flex-direction: column; gap: 2px; } .picks span { text-align: left; } }
+
+.tested { color: var(--ok); font: 11px var(--mono); }
+.callout-success { border-left-color: var(--ok); }

@@ -35,6 +35,11 @@ npx -y @google-cloud/gcloud-mcp init --agent=gemini-cli
 }
 ```
 
+## Tested
+
+> [!success] Build, tests and lint passed
+> `npm ci`, `npm run build` and `npm test` pass, and the post-test lint (Prettier and ESLint with zero warnings allowed) is clean. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Install and authenticate gcloud.

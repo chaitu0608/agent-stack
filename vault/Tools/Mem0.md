@@ -37,6 +37,11 @@ hits = m.search("Where do I deploy?", filters={"user_id": "chaitanya"})
 print(hits)
 ```
 
+## Tested
+
+> [!success] 897 tests passed, 2 need an optional extra
+> The test suite ran 899 tests outside the provider-specific folders: 897 passed, 22 skipped. The 2 failures are reranker fallback tests that need the optional sentence-transformers / Hugging Face extras. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. pip install mem0ai (Python 3.10–3.13) and set OPENAI_API_KEY (the default model; configurable to Gemini).

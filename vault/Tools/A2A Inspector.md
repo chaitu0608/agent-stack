@@ -32,6 +32,11 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/a2aproject/a2a-inspector
 # open http://127.0.0.1:8080 and paste your agent URL
 ```
 
+## Tested
+
+> [!success] All tests passed
+> `go build ./...` and `go test ./...` pass: all 10 Go test packages (validate, trust, traffic, server and the rest) report ok. Tested on macOS (Apple Silicon), 2026-12-02.
+
 ## Wiring it in
 
 1. Run the container (or go install the binary).

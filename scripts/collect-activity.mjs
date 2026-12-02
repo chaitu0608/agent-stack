@@ -10,6 +10,12 @@ const gh = async (p) => { const r = await fetch(`https://api.github.com${p}`, { 
 
 const out = { generatedAt: new Date().toISOString(), tools: {} };
 for (const t of tools) {
+  if (t.gist) {
+    const g = await gh(`/gists/${t.upstream.split('/')[1]}`);
+    out.tools[t.slug] = { upstream: g && { stars: null, issues: null, pushed: g.updated_at, release: null }, commits: [], release: null, roadmap: null, gist: true };
+    console.log(`${t.slug}: gist=${g ? 'ok' : '-'}`);
+    continue;
+  }
   const [repo, commits, release, roadmap] = await Promise.all([
     gh(`/repos/${t.upstream}`),
     gh(`/repos/${t.upstream}/commits?per_page=6`),

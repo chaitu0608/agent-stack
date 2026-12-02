@@ -14,7 +14,7 @@ async function live() {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'agent-stack' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const gh = async (p) => { const r = await fetch(`https://api.github.com${p}`, { headers }); return r.ok ? r.json() : null; };
-  const rows = await Promise.all(tools.map(async (t) => {
+  const rows = await Promise.all(tools.filter((t) => !t.gist).map(async (t) => {
     const repo = await gh(`/repos/${t.upstream}`);
     return [t.slug, {
       upstream: repo && { stars: repo.stargazers_count, issues: repo.open_issues_count, pushed: repo.pushed_at },

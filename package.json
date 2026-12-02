@@ -1,0 +1,19 @@
+{
+  "name": "agent-stack",
+  "version": "1.0.0",
+  "description": "Chaitanya Dhamdhere's Agent Stack: swarm guide, live connections dashboard, doctor CLI and Claude Code skills for 20 open-source agent tools.",
+  "author": "Chaitanya Dhamdhere (https://github.com/chaitu0608)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agent-stack": "bin/agent-stack.mjs"
+  },
+  "scripts": {
+    "vault": "node scripts/gen-vault.mjs",
+    "build": "node scripts/gen-vault.mjs && node scripts/build.mjs",
+    "doctor": "node bin/agent-stack.mjs doctor"
+  },
+  "devDependencies": {
+    "marked": "^18.4.0"
+  }
+}

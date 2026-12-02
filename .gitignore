@@ -1,0 +1,6 @@
+node_modules
+.vercel
+public/*.html
+public/data.json
+.DS_Store
+status.json

@@ -34,7 +34,7 @@ async function check() {
   const result = {};
   await Promise.all(tools.map(async (t) => {
     const skill = fs.existsSync(path.join(skillsDir, `agentstack-${t.slug}`, 'SKILL.md'));
-    if (!t.check) { result[t.slug] = { ok: false, library: true, skill }; return; }
+    if (!t.check) { result[t.slug] = { ok: false, library: true, label: t.checkLabel || 'in-app library', skill }; return; }
     const c = t.check;
     if (c.kind === 'gemini-ext') {
       geminiExt ??= sh('gemini extensions list');
@@ -43,7 +43,7 @@ async function check() {
       return;
     }
     const r = await sh(c.cmd);
-    result[t.slug] = { ok: r.ok, version: r.ok ? (c.kind === 'py' ? 'python package' : c.kind === 'docker' ? 'docker image' : firstLine(r.out)) : '', optional: !r.ok && c.kind === 'npm-global', skill };
+    result[t.slug] = { ok: r.ok, version: r.ok ? (c.kind === 'py' ? 'python package' : c.kind === 'docker' ? 'docker image' : c.kind === 'plugin' ? 'plugin installed' : firstLine(r.out)) : '', optional: !r.ok && c.kind === 'npm-global', skill };
   }));
   return {
     generatedAt: new Date().toISOString(),
@@ -56,7 +56,7 @@ async function check() {
 
 function table(s) {
   const pad = (x, n) => String(x).padEnd(n);
-  const mark = (r) => (r.ok ? '\x1b[32m●\x1b[0m working' : r.library ? '\x1b[90m○\x1b[0m library' : r.optional ? '\x1b[33m●\x1b[0m optional' : '\x1b[31m●\x1b[0m missing');
+  const mark = (r) => (r.ok ? '\x1b[32m●\x1b[0m working' : r.library ? `\x1b[90m○\x1b[0m ${r.label}` : r.optional ? '\x1b[33m●\x1b[0m optional' : '\x1b[31m●\x1b[0m missing');
   console.log(`\n  Agent Stack doctor · ${s.platform} · node ${s.node}\n`);
   for (const t of tools) {
     const r = s.tools[t.slug];
